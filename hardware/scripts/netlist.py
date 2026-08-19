@@ -73,7 +73,7 @@ COMPONENTS = [
     dict(ref="J2", lib="Connector_Generic:Conn_02x13_Odd_Even",
          value="TEN64_P6",
          footprint="Connector_PinHeader_1.27mm:PinHeader_2x13_P1.27mm_Vertical",
-         lcsc="", assemble=False,
+         lcsc="C42462822", assemble=False,
          size="2x13 header, 1.27mm pitch",
          desc="1.27mm 26-way, 1:1 ribbon to Ten64 P6 (CNC Tech 3221 "
               "family). Mind pin 1.",

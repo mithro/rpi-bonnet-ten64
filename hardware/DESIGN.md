@@ -62,10 +62,16 @@ All other Pi GPIOs are unused and unconnected.
 ### J2 — Ten64 P6 control header (2×13, **1.27 mm pitch**)
 
 The Ten64's P6 is a 26-pin **1.27 mm** header (CNC Tech 3221 series,
-ribbon mate 3230-26-0103-00) — not 2.54 mm. J2 is the matching 1.27 mm
-2×13 pin field (generic THT header footprint, pin 1 marked on silk),
-joined 1:1 by a 26-way 0.635 mm-pitch ribbon. Pinout per
-`ten64-pps-gpio-plan.md`:
+ribbon mate 3230-26-0103-00) — not 2.54 mm. J2 is a shrouded 1.27 mm
+2×13 IDC box header (XFCN BH127V-26P-H49, LCSC C42462822, THT; drawn
+on the generic 2×13 1.27 mm pin-field footprint with the shroud
+outline on silk — **verify the keying-notch orientation against the
+CNC Tech 3221 drawing before ordering**), joined 1:1 by a 26-way
+0.635 mm-pitch ribbon. LCSC stocks mating free-hanging IDC sockets
+(Yxcon C49232617 or XKB C2962250) but **no 0.635 mm ribbon cable and
+no pre-made assemblies** — source the 3230-26-0103-00 sockets and
+ribbon (or complete cables) from Digi-Key/Mouser/AliExpress. Pinout
+per `ten64-pps-gpio-plan.md`:
 
 | Pin | Net | Pin | Net |
 |----:|-----|----:|-----|
