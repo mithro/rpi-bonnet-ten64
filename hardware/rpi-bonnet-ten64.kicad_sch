@@ -95,6 +95,12 @@
 			)
 		)
 	)
+	(text "2x20 header, 2.54mm pitch"
+		(exclude_from_sim no)
+		(at 50.45 181.61 0)
+		(effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+		(uuid "aadd534c-74bf-503b-8fe4-f532ed6509f1")
+	)
 	(wire (pts (xy 39.37 127) (xy 35.56 127)) (stroke (width 0) (type default)) (uuid "66f22f22-87d7-55bd-9d39-7bb0d56ed42b"))
 	(symbol
 		(lib_id "power:+3V3")
@@ -602,6 +608,12 @@
 			)
 		)
 	)
+	(text "2x13 IDC box header, 2.54mm pitch"
+		(exclude_from_sim no)
+		(at 116.49 81.28 0)
+		(effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+		(uuid "bb243aa2-0170-57b7-b605-3ed8ac676dca")
+	)
 	(wire (pts (xy 105.41 44.45) (xy 101.6 44.45)) (stroke (width 0) (type default)) (uuid "000c163c-9c4e-56cb-b02e-b7902b9150ae"))
 	(symbol
 		(lib_id "power:GND")
@@ -897,6 +909,12 @@
 			)
 		)
 	)
+	(text "2x5 header, 1.27mm pitch"
+		(exclude_from_sim no)
+		(at 256.19 66.04 0)
+		(effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+		(uuid "d15b26e0-be40-5353-b98f-e4bb809a3132")
+	)
 	(wire (pts (xy 245.11 49.53) (xy 241.3 49.53)) (stroke (width 0) (type default)) (uuid "71196292-b5bf-59b9-ac2b-837cd57fd26e"))
 	(global_label "1V8_VTREF"
 		(shape passive)
@@ -1038,6 +1056,12 @@
 			)
 		)
 	)
+	(text "1x5 header, 2.54mm pitch"
+		(exclude_from_sim no)
+		(at 315.88 71.12 0)
+		(effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+		(uuid "7391523b-5202-5129-b7b5-827de54d29b5")
+	)
 	(wire (pts (xy 304.8 54.61) (xy 300.99 54.61)) (stroke (width 0) (type default)) (uuid "fa10434c-5686-56cd-825f-b53eb30e48a6"))
 	(global_label "PPS_GPS"
 		(shape output)
@@ -1120,6 +1144,12 @@
 				(path "/0e63a1b2-9f30-4a55-8f10-b0a2c4d6e8f0" (reference "J5") (unit 1))
 			)
 		)
+	)
+	(text "2x4 header, 2.54mm pitch"
+		(exclude_from_sim no)
+		(at 315.88 106.68 0)
+		(effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+		(uuid "d2d49a2c-6c6b-5e13-b131-a0538a02b5fd")
 	)
 	(wire (pts (xy 304.8 92.71) (xy 300.99 92.71)) (stroke (width 0) (type default)) (uuid "17a352f7-039a-5d1c-a887-6d5e0fe97476"))
 	(global_label "T64_TXD"
@@ -1208,6 +1238,12 @@
 			)
 		)
 	)
+	(text "JST-XH 2-pin, 2.5mm pitch"
+		(exclude_from_sim no)
+		(at 60.61 233.68 0)
+		(effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+		(uuid "e28de29a-5ebe-5ce9-9aed-6af1db8426ed")
+	)
 	(wire (pts (xy 49.53 224.79) (xy 45.72 224.79)) (stroke (width 0) (type default)) (uuid "147bc096-f62d-5092-8e84-b7a3eb71d84c"))
 	(global_label "+12V"
 		(shape passive)
@@ -1266,6 +1302,12 @@
 				(path "/0e63a1b2-9f30-4a55-8f10-b0a2c4d6e8f0" (reference "J7") (unit 1))
 			)
 		)
+	)
+	(text "1x8 header, 2.54mm pitch"
+		(exclude_from_sim no)
+		(at 315.88 151.13 0)
+		(effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+		(uuid "ec69aeea-1fc1-561d-bfdd-1d18824ac082")
 	)
 	(wire (pts (xy 304.8 127) (xy 300.99 127)) (stroke (width 0) (type default)) (uuid "7f2e41ea-e3a8-5635-bc38-bb36f71e3901"))
 	(global_label "GPIO_B"
@@ -1354,6 +1396,12 @@
 			)
 		)
 	)
+	(text "1x2 header, 2.54mm pitch"
+		(exclude_from_sim no)
+		(at 257.46 148.59 0)
+		(effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+		(uuid "c912e47a-d8ff-5f2f-9d6f-cd8611dfc392")
+	)
 	(wire (pts (xy 246.38 139.7) (xy 242.57 139.7)) (stroke (width 0) (type default)) (uuid "fd7a6e7f-d97f-5a03-a41e-4bfda7ae4556"))
 	(global_label "EEPROM_WP"
 		(shape passive)
@@ -1406,6 +1454,12 @@
 				(path "/0e63a1b2-9f30-4a55-8f10-b0a2c4d6e8f0" (reference "JP2") (unit 1))
 			)
 		)
+	)
+	(text "1x2 header, 2.54mm pitch"
+		(exclude_from_sim no)
+		(at 220.63 233.68 0)
+		(effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+		(uuid "feb32a2e-c92c-5fb9-a573-c7e74a213fdd")
 	)
 	(wire (pts (xy 209.55 224.79) (xy 205.74 224.79)) (stroke (width 0) (type default)) (uuid "63b96f9a-e2ec-5ae1-b5f5-d360bf6a2cd9"))
 	(global_label "5V_BUCK"
@@ -1465,6 +1519,12 @@
 				(path "/0e63a1b2-9f30-4a55-8f10-b0a2c4d6e8f0" (reference "J8") (unit 1))
 			)
 		)
+	)
+	(text "2x4 socket, 2.54mm pitch"
+		(exclude_from_sim no)
+		(at 357.79 71.12 0)
+		(effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+		(uuid "6c586ec9-c79c-5b18-bebc-6de9123bf343")
 	)
 	(wire (pts (xy 346.71 57.15) (xy 342.9 57.15)) (stroke (width 0) (type default)) (uuid "f604793c-ac1b-51fb-a59c-60ae33516755"))
 	(symbol
@@ -3147,6 +3207,12 @@
 				(path "/0e63a1b2-9f30-4a55-8f10-b0a2c4d6e8f0" (reference "JP3") (unit 1))
 			)
 		)
+	)
+	(text "1x2 header, 2.54mm pitch"
+		(exclude_from_sim no)
+		(at 315.88 184.15 0)
+		(effects (font (size 1.27 1.27) (italic yes)) (justify left bottom))
+		(uuid "54d13559-aec9-5e84-89cb-c2149b14bf86")
 	)
 	(wire (pts (xy 304.8 175.26) (xy 300.99 175.26)) (stroke (width 0) (type default)) (uuid "e092c072-b79c-5c4f-8726-1a497d1dfc00"))
 	(global_label "PPS_GPS"

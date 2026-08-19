@@ -272,6 +272,15 @@ def main():
                         sorted({p["number"] for p in pins}, key=lambda n: (len(n), n)),
                         dnp=comp.get("dnp", False), bbox=bbox,
                         text_spec=text_spec)
+        if comp.get("size"):
+            sx_, sy_ = x0 + 6, bbox[1] + 6.35
+            out.add(f'\t(text "{comp["size"]}"')
+            out.add('\t\t(exclude_from_sim no)')
+            out.add(f'\t\t(at {fmt(sx_)} {fmt(sy_)} 0)')
+            out.add('\t\t(effects (font (size 1.27 1.27) (italic yes)) '
+                    '(justify left bottom))')
+            out.add(f'\t\t(uuid "{uid("sizenote", ref)}")')
+            out.add('\t)')
         seen_pins = set()
         for pin in pins:
             if pin["number"] in seen_pins:
