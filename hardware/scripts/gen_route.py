@@ -21,7 +21,7 @@ X0, Y0, X1, Y1 = 100.0, 70.0, 165.0, 105.5
 P = 0.125                     # grid pitch (mm)
 NX = int(round((X1 - X0) / P)) + 1
 NY = int(round((Y1 - Y0) / P)) + 1
-CLR = 0.15                    # copper clearance (JLC min 0.127)
+CLR = 0.16                    # copper clearance (+0.01 rounding margin)
 EDGE = 0.35                   # copper to board edge
 VIA_R = 0.35                  # via pad radius (0.7 dia)
 VIA_COST = 24
@@ -188,7 +188,7 @@ def pad_seed_cells(p):
     return cells
 
 
-def astar(seeds, targets, layers_pass, allow_via):
+def astar(seeds, targets, layers_pass, layers_pass_via, allow_via):
     """Multi-source Dijkstra from seeds (with layer) to any target cell."""
     # seeds: {(cx,cy,layer)}, targets: {(cx,cy,layer)}
     dist = {}
@@ -223,7 +223,9 @@ def astar(seeds, targets, layers_pass, allow_via):
                 heapq.heappush(pq, (cost, nn, (dx, dy)))
         if allow_via:
             other = 1 - lay
-            if layers_pass[other][cx, cy]:
+            if layers_pass_via[lay][cx, cy] and \
+                    layers_pass_via[other][cx, cy] and \
+                    layers_pass[other][cx, cy]:
                 nn = (cx, cy, other)
                 cost = d + VIA_COST
                 if cost < dist.get(nn, 1e18):
@@ -245,11 +247,16 @@ def route_net(w, netname, by_net, pads, nets, stub_tip, tracks, vias):
     if True:
         hw = w / 2
         maps = build_maps(pads, tracks, vias, nets, hw)
+        maps_v = build_maps(pads, tracks, vias, nets, VIA_R)
         nid = nets[netname]
         layers_pass = {0: None, 1: None}
         pl = {ln: maps[ln].passable(nid) for ln in LAYER_NAMES}
         layers_pass[0] = pl["F.Cu"]
         layers_pass[1] = pl["B.Cu"]
+        layers_pass_via = {0: None, 1: None}
+        plv = {ln: maps_v[ln].passable(nid) for ln in LAYER_NAMES}
+        layers_pass_via[0] = plv["F.Cu"]
+        layers_pass_via[1] = plv["B.Cu"]
 
         plist = sorted(by_net[netname], key=lambda p: (p["x"], p["y"]))
         # net cluster: start with first pad
@@ -278,7 +285,8 @@ def route_net(w, netname, by_net, pads, nets, stub_tip, tracks, vias):
                 for (cx, cy, _l) in list(cluster)[:200]))
             p = todo.pop(0)
             seeds = seeds_for(p)
-            path = astar(seeds, cluster, layers_pass, allow_via=True)
+            path = astar(seeds, cluster, layers_pass,
+                         layers_pass_via, allow_via=True)
             if path is None:
                 failed.append((netname, p["ref"], p["pad"]))
                 cluster |= seeds
@@ -333,9 +341,13 @@ def route_net(w, netname, by_net, pads, nets, stub_tip, tracks, vias):
             # update passability with the new tracks (rebuild is costly;
             # cheap local update: claim into maps then recompute)
             maps = build_maps(pads, tracks, vias, nets, hw)
+            maps_v = build_maps(pads, tracks, vias, nets, VIA_R)
             pl = {ln: maps[ln].passable(nid) for ln in LAYER_NAMES}
             layers_pass[0] = pl["F.Cu"]
             layers_pass[1] = pl["B.Cu"]
+            plv = {ln: maps_v[ln].passable(nid) for ln in LAYER_NAMES}
+            layers_pass_via[0] = plv["F.Cu"]
+            layers_pass_via[1] = plv["B.Cu"]
 
     return failed
 
@@ -357,6 +369,7 @@ def ripup_repair(tracks, vias, failed, net_w, by_net, pads, nets,
     import copy
     best = (list(tracks), list(vias), list(failed))
     cur_t, cur_v, cur_f = list(tracks), list(vias), list(failed)
+    stall = 0
     for it in range(iters):
         if not cur_f:
             break
@@ -376,7 +389,10 @@ def ripup_repair(tracks, vias, failed, net_w, by_net, pads, nets,
                 cand.add(tn)
         id2name = {nets[n]: n for n in net_w}
         cand = [id2name[c] for c in cand if c in id2name]
-        victims = rng.sample(cand, min(2, len(cand))) if cand else []
+        nv_k = 2 if stall < 60 else (3 if stall < 140 else 4)
+        victims = rng.sample(cand, min(nv_k, len(cand))) if cand else []
+        # reroute the failed net first, then victims widest-first
+        victims.sort(key=lambda n: -net_w[n])
         redo = [netname] + victims
         redo_ids = {nets[n] for n in redo}
         nt = [t for t in cur_t if t[0] not in redo_ids]
@@ -385,21 +401,22 @@ def ripup_repair(tracks, vias, failed, net_w, by_net, pads, nets,
             if st[0] in redo_ids:
                 nt.append(st)
         nf = [f for f in cur_f if f[0] not in redo]
-        order = sorted(redo, key=lambda n: rng.random())
-        # failed net first
-        order.remove(netname)
-        order.insert(0, netname)
-        for n in order:
+        for n in redo:
             nf += route_net(net_w[n], n, by_net, pads, nets, stub_tip,
                             nt, nv)
         if len(nf) <= len(cur_f):
             cur_t, cur_v, cur_f = nt, nv, nf
             if len(nf) < len(best[2]):
                 best = (list(nt), list(nv), list(nf))
+                stall = 0
                 print(f"  ripup iter {it}: {len(nf)} failures "
-                      f"{sorted(set(x[0] for x in nf))}")
+                      f"{sorted(set(x[0] for x in nf))}", flush=True)
+            else:
+                stall += 1
             if not nf:
                 break
+        else:
+            stall += 1
     return best
 
 
@@ -471,7 +488,7 @@ def main():
         print(f"rip-up repair from {len(failed)} failures...")
         tracks, vias, failed = ripup_repair(
             tracks, vias, failed, net_w, by_net, pads, nets,
-            stub_tracks, stub_tip, random.Random(7), iters=300)
+            stub_tracks, stub_tip, random.Random(7), iters=900)
 
     # write routing.py
     net_names = {v: k for k, v in nets.items()}
