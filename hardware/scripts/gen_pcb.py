@@ -46,7 +46,7 @@ def uid(*parts: str) -> str:
 PLACE = {
     # top side ------------------------------------------------------------
     "J2": (122.0, 101.6, 90),     # 1.27mm 2x13; odd row y=101.6, even 100.33
-    "J3": (156.0, 80.0, 0),       # 1.27mm JTAG, vertical, right-mid
+    "J3": (149.5, 92.6, 90),      # 1.27mm JTAG, south band next to U1
     "J4": (162.3, 81.2, 0),       # GPS 1x5 down the right edge
     "J5": (149.0, 80.3, 0),       # UART swap 2x4
     "J6": (105.2, 89.4, 0),       # 12V XH, bottom-left
@@ -54,7 +54,7 @@ PLACE = {
     "J8": (117.6, 76.85, 90),     # CC1101 socket, north strip
     "JP1": (104.9, 80.7, 0),      # EEPROM write-enable
     "JP2": (108.9, 80.7, 0),      # buck 5V link (near J1 pins 2/4)
-    "JP3": (155.3, 91.5, 0),      # GPS PPS -> Pi GPIO26
+    "JP3": (113.0, 92.0, 0),      # GPS PPS -> Pi GPIO26
     "U1": (131.0, 84.3, 0),       # TXS0108E
     "U2": (140.5, 82.0, 0),       # EEPROM
     "C1": (124.9, 84.0, 90),

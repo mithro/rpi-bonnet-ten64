@@ -57,11 +57,12 @@ def _stub_table():
     # U2 SOIC right column (east), graded
     for pad, ln in (("8", 0.8), ("7", 1.4), ("6", 2.0), ("5", 2.6)):
         stubs[("U2", pad)] = (ln, 0, 0.3)
-    # J3 signal column (east), graded so five distinct drop columns exist
+    # J3 signal row (north, graded) -- J3 sits rot-90 in the south band,
+    # even pins on the top row escape upward toward U1
     for pad, ln in (("2", 0.8), ("4", 1.4), ("6", 2.0),
                     ("8", 2.6), ("10", 3.2)):
-        stubs[("J3", pad)] = (ln, 0, 0.3)
-    stubs[("J3", "1")] = (0, -1.2, 0.3)   # VTREF, escape north
+        stubs[("J3", pad)] = (0, -ln, 0.3)
+    stubs[("J3", "1")] = (0, 1.2, 0.3)    # VTREF, escape south
     return stubs
 
 STUBS = _stub_table()

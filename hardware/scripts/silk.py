@@ -13,8 +13,8 @@ SILK_TEXTS = [
     ("TEN64 P6", 129.6, 104.4, 0, 0.9, "F.SilkS"),
     ("1", 118.6, 101.6, 0, 0.9, "F.SilkS"),
     # J3 (JTAG)
-    ("JTAG 1V8", 154.3, 82.5, 90, 0.8, "F.SilkS"),
-    ("1", 154.9, 78.9, 0, 0.8, "F.SilkS"),
+    ("JTAG 1V8", 152.0, 95.7, 0, 0.8, "F.SilkS"),
+    ("1", 148.0, 93.6, 0, 0.8, "F.SilkS"),
     # J4 (GPS) per-pin labels, right-justified against the pads
     ("PPS", 159.9, 81.2, 0, 0.8, "F.SilkS"),
     ("TX", 160.1, 83.74, 0, 0.8, "F.SilkS"),
@@ -44,7 +44,7 @@ SILK_TEXTS = [
     # jumpers
     ("WP", 103.2, 81.97, 90, 0.8, "F.SilkS"),
     ("BUCK5V", 110.6, 82.0, 90, 0.8, "F.SilkS"),
-    ("PPS>PI", 155.3, 95.5, 0, 0.8, "F.SilkS"),
+    ("PPS>PI", 113.0, 96.2, 0, 0.8, "F.SilkS"),
     # test points / LEDs
     ("GND", 128.5, 88.3, 0, 0.8, "F.SilkS"),
     ("3V3T64", 159.2, 76.3, 0, 0.8, "F.SilkS"),
