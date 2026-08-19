@@ -59,10 +59,13 @@ BCM assignments (identical to the proven discrete harness, see runbook §3):
 
 All other Pi GPIOs are unused and unconnected.
 
-### J2 — Ten64 P6 control header (2×13 IDC box header, 2.54 mm)
+### J2 — Ten64 P6 control header (2×13, **1.27 mm pitch**)
 
-1:1 ribbon to Ten64 P6 (CNC Tech 3221-26-0100-00 on the Ten64). Pin-1
-keyed shroud. Pinout per `ten64-pps-gpio-plan.md`:
+The Ten64's P6 is a 26-pin **1.27 mm** header (CNC Tech 3221 series,
+ribbon mate 3230-26-0103-00) — not 2.54 mm. J2 is the matching 1.27 mm
+2×13 pin field (generic THT header footprint, pin 1 marked on silk),
+joined 1:1 by a 26-way 0.635 mm-pitch ribbon. Pinout per
+`ten64-pps-gpio-plan.md`:
 
 | Pin | Net | Pin | Net |
 |----:|-----|----:|-----|

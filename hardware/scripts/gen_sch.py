@@ -24,6 +24,10 @@ NS = uuid.UUID("12345678-1234-5678-1234-567812345678")
 
 STUB = 3.81  # wire stub length from pin to label/power symbol
 
+# Absolute text-position overrides where the default rule collides with
+# neighbouring labels (found by render review).
+TEXT_OVERRIDES = {}
+
 
 def uid(*parts: str) -> str:
     return str(uuid.uuid5(NS, "/".join(parts)))
@@ -40,7 +44,7 @@ PLACE = {
     "J3": (250, 55, 0),
     # EEPROM
     "U2": (190, 120, 0),
-    "R7": (232, 115, 0), "R8": (245, 115, 0), "R9": (258, 115, 0),
+    "R7": (232, 115, 0), "R8": (248, 115, 0), "R9": (264, 115, 0),
     "JP1": (252, 140, 0),
     # decoupling row
     "C1": (150, 90, 0), "C2": (165, 90, 0), "C3": (180, 90, 0),
@@ -55,7 +59,7 @@ PLACE = {
     "U3": (130, 225, 0),
     "D3": (155, 245, 0),              # K left = SW_NODE, A right = GND
     "L1": (160, 220, 0),              # vertical: 1 top SW_NODE, 2 bot 5V_BUCK
-    "C7": (172, 240, 0), "C8": (194, 240, 0),
+    "C7": (172, 240, 0), "C8": (198, 240, 0),
     "JP2": (215, 225, 0),
     "R11": (230, 240, 0), "LED1": (243, 255, 0),
     "R13": (260, 240, 0), "LED2": (273, 255, 0),
@@ -65,7 +69,7 @@ PLACE = {
     "C9": (352, 85, 0),
     "J5": (310, 95, 0),
     "J7": (310, 135, 0),
-    "JP3": (310, 175, 0), "R10": (330, 175, 0),
+    "JP3": (310, 175, 0), "R10": (341, 175, 0),
     # test points
     "TP1": (355, 220, 0), "TP4": (385, 220, 0),
 }
@@ -146,14 +150,20 @@ def symbol_instance(out, ref, lib_id, value, footprint, place, extra_props,
         out.add(prop("Value", value, x, val_y,
                      hide=ref.startswith("#PWR") or ref.startswith("#FLG")))
     else:
-        rx, ry, rj = text_spec["ref"]
-        out.add(prop("Reference", ref, rx, ry, hide=False, justify=rj))
+        rspec = text_spec.get("ref")
+        if rspec is None:
+            out.add(prop("Reference", ref, x, y, hide=True))
+        else:
+            rx, ry, rj = rspec
+            out.add(prop("Reference", ref, rx, ry, hide=False, justify=rj))
         vspec = text_spec.get("val")
         if vspec is None:
             out.add(prop("Value", value, x, y, hide=True))
         else:
-            vx, vy, vj = vspec
-            out.add(prop("Value", value, vx, vy, hide=False, justify=vj))
+            vx, vy, vj = vspec[:3]
+            vrot = vspec[3] if len(vspec) > 3 else 0
+            out.add(prop("Value", value, vx, vy, hide=False, justify=vj,
+                         rot=vrot))
     out.add(prop("Footprint", footprint, x, y))
     out.add(prop("Datasheet", "", x, y))
     out.add(prop("Description", "", x, y))
@@ -194,8 +204,23 @@ def power_symbol(out, net, lib_id, x, y, key, rot=0):
     _pwr_count[0] += 1
     prefix = "#FLG" if lib_id == "power:PWR_FLAG" else "#PWR"
     ref = f"{prefix}{_pwr_count[0]:03d}"
+    text_spec = None
+    if lib_id != "power:PWR_FLAG":
+        natural = (0, -1) if net in ("+3V3", "+5V") else (0, 1)
+        gx, gy = rot_vec(natural[0], natural[1], rot)
+        # property text inherits the symbol rotation -> counter-rotate
+        crot = (360 - rot) % 360
+        if abs(gx) > 0.5:          # sideways glyph: text past the tip
+            vx = x + gx * 5.3
+            vj = "left" if gx > 0 else "right"
+            text_spec = {"ref": None, "val": (vx, y, vj, crot)}
+        elif gy > 0.5:             # glyph points down: text below
+            text_spec = {"ref": None, "val": (x, y + 5.3, None, crot)}
+        else:                      # glyph points up: text above
+            text_spec = {"ref": None, "val": (x, y - 5.3, None, crot)}
     symbol_instance(out, ref, lib_id, net, "", (x, y, rot), [], ["1"],
-                    in_bom=False, u=uid("pwrsym", key))
+                    in_bom=False, u=uid("pwrsym", key),
+                    text_spec=text_spec)
 
 
 def no_connect(out, x, y, key):
@@ -253,7 +278,7 @@ def main():
             text_spec = {"ref": (x0, y0 - 6.35, None), "val": None}
         elif lib.startswith("Connector_Generic:"):
             text_spec = {"ref": (x0, bbox[0] - 2.54, None),
-                         "val": (x0 + 6, bbox[1] + 3.81, "left")}
+                         "val": (x0, bbox[1] + 3.81, None)}
         elif vertical2:
             text_spec = {"ref": (x0 - 2.3, y0, "right"),
                          "val": (x0 + 2.3, y0, "left")}
@@ -265,20 +290,26 @@ def main():
             # the supply-rail stubs/glyphs when the chip has top pins
             has_top = any(d[1] < -0.1 for d in dirs)
             tx = x0 + 13 if has_top else x0
-            text_spec = {"ref": (tx, bbox[0] - 5.04, None),
-                         "val": (tx, bbox[0] - 2.5, None)}
+            # without top pins the body outline extends above the top
+            # pin, so lift the text clear of the border line
+            oy = 0 if has_top else 5.12
+            text_spec = {"ref": (tx, bbox[0] - 5.04 - oy, None),
+                         "val": (tx, bbox[0] - 2.5 - oy, None)}
+        ovr = TEXT_OVERRIDES.get(ref, {})
+        if "val" in ovr and text_spec.get("val"):
+            text_spec["val"] = ovr["val"]
         symbol_instance(out, ref, comp["lib"], comp["value"],
                         comp["footprint"], place, extra,
                         sorted({p["number"] for p in pins}, key=lambda n: (len(n), n)),
                         dnp=comp.get("dnp", False), bbox=bbox,
                         text_spec=text_spec)
         if comp.get("size"):
-            sx_, sy_ = x0 + 6, bbox[1] + 6.35
+            sx_, sy_ = ovr.get("note", (x0, bbox[1] + 6.35))
             out.add(f'\t(text "{comp["size"]}"')
             out.add('\t\t(exclude_from_sim no)')
             out.add(f'\t\t(at {fmt(sx_)} {fmt(sy_)} 0)')
             out.add('\t\t(effects (font (size 1.27 1.27) (italic yes)) '
-                    '(justify left bottom))')
+                    '(justify bottom))')
             out.add(f'\t\t(uuid "{uid("sizenote", ref)}")')
             out.add('\t)')
         seen_pins = set()
@@ -336,7 +367,7 @@ def main():
         (325, 38, "J8: CC1101 433MHz module on Pi SPI1\\n(spidev1.0, cs0_pin=16)"),
         (300, 195, "JP3: fit jumper to feed\\nGPS PPS to Pi GPIO26"),
         (100, 259, "JP2: fit ONLY when the 12V buck powers the Pi\\n(never together with USB power)"),
-        (225, 103, "HAT ID EEPROM: addr 0x50, WP high = protected;\\njumper JP1 to write"),
+        (225, 98.5, "HAT ID EEPROM: addr 0x50, WP high = protected;\\njumper JP1 to write"),
         (140, 19, "TXS0108E: VCCA = 1.8V from J3 VTREF (LOW side).\\nVCCB = Pi 3V3."),
         (45, 120, "J1 solders onto the Pi Zero W\\n40-pin header from above"),
     ]
