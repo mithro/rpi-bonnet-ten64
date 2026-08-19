@@ -63,11 +63,9 @@ PLACE = {
     "J8": (352, 60, 0),
     "C9": (352, 85, 0),
     "J5": (310, 95, 0),
-    "J7": (310, 135, 0),
-    "R10": (310, 175, 0), "R12": (322, 175, 0),
+    "R10": (310, 175, 0), "JP3": (322, 175, 0),
     # test points
-    "TP1": (355, 220, 0),
-    "TP4": (385, 220, 0), "TP5": (395, 220, 0), "TP6": (405, 220, 0),
+    "TP1": (355, 220, 0), "TP4": (385, 220, 0),
 }
 
 def snap(v: float) -> float:
@@ -277,6 +275,7 @@ def main():
     notes = [
         (300, 115, "J5: jumper cols 1+2 = NORM, cols 3+4 = SWAP (GPS TX/RX)"),
         (340, 45, "J8: CC1101 433MHz module on Pi SPI1 (spidev1.0, cs0_pin=16)"),
+        (310, 168, "JP3: fit jumper to feed GPS PPS to Pi GPIO26"),
         (205, 235, "JP2: fit ONLY when 12V buck powers the Pi (never with USB power)"),
         (240, 108, "HAT ID EEPROM: addr 0x50, WP high = protected; jumper JP1 to write"),
         (175, 35, "TXS0108E: VCCA=1.8V from J3 VTREF (LOW side). VCCB=Pi 3V3."),
