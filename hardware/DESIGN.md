@@ -5,9 +5,12 @@ Replaces the discrete-wired BMC harness documented in `../reference/`
 uHAT-form-factor PCB soldered onto the Raspberry Pi Zero W 40-pin header.
 
 Form factor: Raspberry Pi uHAT (65 × 30 mm, 4 × M2.5 holes, KiCAD
-`RaspberryPi-uHAT` template outline). 2-layer, all components on top,
-low profile. Fab + assembly: JLCPCB economic SMT for the SMD parts;
-through-hole connectors hand-soldered (only 5 units will be built).
+`RaspberryPi-uHAT` template outline). 2-layer; connectors and signal
+parts on top, the 12 V buck section on the underside (it fits in the
+gap above the Pi; tallest part is the 3.1 mm tantalum). Fab + assembly:
+JLCPCB economic SMT for the top-side SMD parts; the 8 underside buck
+parts and the through-hole connectors are hand-soldered (only 5 units
+will be built).
 
 ## Power domains — DO NOT MERGE
 
@@ -109,6 +112,26 @@ reverse-polarity protection into `VIN_P`.
 Unused P6 signals for future hacking / probing:
 GPIO_B, GPIO_C, GPIO_D, GPIO_E, GPIO_F, GPIO_G, T64_CTS, T64_RTS.
 
+### J8 — CC1101 433 MHz transceiver socket (2×4 female, 2.54 mm)
+
+Socket for the common 8-pin "D-SUN-style" CC1101 module (the SPI
+transceiver from the mithro/433mhz work). Runs on the Pi's **auxiliary
+SPI1**, not SPI0 — SPI0's GPIO9/10/11 are the JTAG bit-bang pins in the
+proven BMC harness, so putting the radio there would make JTAG and RF
+mutually exclusive at the pinmux level. On SPI1 they coexist.
+
+| J8 pin | Net | Pi pin (BCM) | J8 pin | Net | Pi pin (BCM) |
+|-------:|-----|--------------|-------:|-----|--------------|
+| 1 | GND | — | 2 | `+3V3` | — |
+| 3 | `CC_GDO0` | 32 (GPIO12) | 4 | `CC_CSN` | 36 (GPIO16) |
+| 5 | `CC_SCK` | 40 (GPIO21) | 6 | `CC_MOSI` | 38 (GPIO20) |
+| 7 | `CC_MISO` | 35 (GPIO19) | 8 | `CC_GDO2` | 33 (GPIO13) |
+
+Software: `dtoverlay=spi1-1cs,cs0_pin=16` → `/dev/spidev1.0` (the
+spi-bcm2835aux driver supports SPI1 on the Zero W). C9 (100 nF)
+decouples the socket. Verify the module's own pinout against the J8
+silkscreen before plugging in — several CC1101 module variants exist.
+
 ### JP1 — EEPROM write-enable (1×2 + jumper)
 
 24C32 WP is pulled up 10 k to +3V3 (= write-protected, HAT-spec
@@ -150,8 +173,10 @@ Fixed-5 V version → no feedback divider, no compensation parts.
 - EN̄ active-low → tied to GND (always on when 12 V present).
 - FB sensed at `5V_BUCK` output.
 - SW → L1 33 µH (≥ 2 A Isat) → `5V_BUCK`; D3 SS34 catch diode SW→GND.
-- COUT: 220 µF electrolytic (low-ESR SMD) + 22 µF MLCC — the XL1509 is
-  a 150 kHz part characterised with electrolytic output caps.
+- COUT: 220 µF/10 V tantalum 7343 (AVX TAJD227K010RNJ, ~500 mΩ ESR —
+  suits the XL1509's voltage-mode loop, which is characterised with
+  non-ceramic output caps) + 22 µF MLCC. Tantalum chosen over the
+  original 5.4 mm electrolytic for underside height (3.1 mm).
 - Output feeds JP2 → `+5V`. Load is a Zero W (~150 mA avg, <1 A peak).
 
 ## Passives / misc
@@ -173,11 +198,12 @@ Fixed-5 V version → no feedback divider, no compensation parts.
 | C4 | 100 nF 0603 | U2 |
 | C5 | 10 µF 25 V 1206 | buck in |
 | C6 | 100 nF 0603 | buck in HF |
-| C7 | 220 µF 10 V SMD elec | buck out |
+| C7 | 220 µF 10 V tantalum 7343 | buck out (back side) |
 | C8 | 22 µF 0805 | buck out MLCC |
 | D1 | SS34 (SMA) | reverse-polarity series, 12 V in |
 | D3 | SS34 (SMA) | buck catch diode |
-| TP1–TP6 | THT loop pads | GND ×2, `1V8_VTREF`, `3V3_T64`, `5V_BUCK`, PPS |
+| TP1, TP4–TP6 | THT loop pads | GND, `3V3_T64`, `5V_BUCK`, PPS (1V8 is probeable at J3.1, extra GND at J2.1/2/25/26) |
+| C9 | 100 nF 0603 | J8 CC1101 socket decoupling |
 
 ## Console / UART routing
 
