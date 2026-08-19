@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 614" font-family="sans-serif"><rect x="0" y="0" width="1240" height="614" rx="10" fill="#ffffff" stroke="#cfcfcf" stroke-width="2"/>
+<text x="620.0" y="34" font-size="20" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">TXS0108E level shifter (HW-221) — JTAG wiring</text>
+<text x="620.0" y="55" font-size="12.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">Top = B side (3.3 V) → Raspberry Pi · Bottom = A side (1.8 V) → Ten64 J3.  VCCA ≤ VCCB (VA = 1.8 V, VB = 3.3 V).</text>
+<text x="620.0" y="73" font-size="11.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">5 of 8 channels used (TCK/TMS/TDI/TDO/nRESET) — same signal &amp; colour on both sides. OE enables the outputs.</text>
+<rect x="90" y="190" width="1060" height="196" rx="12" fill="#1e5b8f" stroke="#0e3a5f" stroke-width="3"/>
+<text x="1136" y="288.0" font-size="13" text-anchor="end" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">HW-221</text>
+<rect x="500" y="250" width="240" height="76" rx="4" fill="#141414" stroke="#000" stroke-width="1.5"/>
+<text x="620" y="286" font-size="15" text-anchor="middle" fill="#e8e8e8" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">TXS0108E</text>
+<text x="620" y="306" font-size="11" text-anchor="middle" fill="#b8b8b8" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">(YF08E)</text>
+<circle cx="250" cy="288" r="18" fill="#dfe7ee" stroke="#0e3a5f" stroke-width="2"/>
+<circle cx="250" cy="288" r="12" fill="#cbd5df" stroke="none"/>
+<circle cx="990" cy="288" r="18" fill="#dfe7ee" stroke="#0e3a5f" stroke-width="2"/>
+<circle cx="990" cy="288" r="12" fill="#cbd5df" stroke="none"/>
+<rect x="143.0" y="202" width="34" height="26" rx="4" fill="#d0021b" stroke="#333" stroke-width="1.8"/>
+<text x="160" y="244" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">VB</text>
+<rect x="143.0" y="348" width="34" height="26" rx="4" fill="#d0021b" stroke="#333" stroke-width="1.8"/>
+<text x="160" y="340" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">VA</text>
+<line x1="160" y1="190" x2="160" y2="176" stroke="#d0021b" stroke-width="2.2" stroke-linecap="round"/>
+<text x="160" y="152" font-size="12" text-anchor="middle" fill="#d0021b" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">VCCB 3.3 V</text>
+<text x="160" y="168" font-size="10" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">← Pi 3V3</text>
+<line x1="160" y1="386" x2="160" y2="400" stroke="#d0021b" stroke-width="2.2" stroke-linecap="round"/>
+<text x="160" y="420" font-size="12" text-anchor="middle" fill="#d0021b" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">VCCA 1.8 V</text>
+<text x="160" y="436" font-size="10" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">← J3.1 VTREF</text>
+<rect x="249.0" y="202" width="34" height="26" rx="4" fill="#1f6fe0" stroke="#333" stroke-width="1.8"/>
+<text x="266" y="244" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">B1</text>
+<rect x="249.0" y="348" width="34" height="26" rx="4" fill="#1f6fe0" stroke="#333" stroke-width="1.8"/>
+<text x="266" y="340" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">A1</text>
+<line x1="266" y1="190" x2="266" y2="176" stroke="#1f6fe0" stroke-width="2.2" stroke-linecap="round"/>
+<text x="266" y="152" font-size="12" text-anchor="middle" fill="#1f6fe0" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">TCK</text>
+<text x="266" y="168" font-size="10" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→ Pi GPIO11</text>
+<line x1="266" y1="386" x2="266" y2="400" stroke="#1f6fe0" stroke-width="2.2" stroke-linecap="round"/>
+<text x="266" y="420" font-size="12" text-anchor="middle" fill="#1f6fe0" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">TCK</text>
+<text x="266" y="436" font-size="10" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→ J3.4</text>
+<rect x="355.0" y="202" width="34" height="26" rx="4" fill="#8e44ad" stroke="#333" stroke-width="1.8"/>
+<text x="372" y="244" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">B2</text>
+<rect x="355.0" y="348" width="34" height="26" rx="4" fill="#8e44ad" stroke="#333" stroke-width="1.8"/>
+<text x="372" y="340" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">A2</text>
+<line x1="372" y1="190" x2="372" y2="176" stroke="#8e44ad" stroke-width="2.2" stroke-linecap="round"/>
+<text x="372" y="152" font-size="12" text-anchor="middle" fill="#8e44ad" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">TMS</text>
+<text x="372" y="168" font-size="10" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→ Pi GPIO25</text>
+<line x1="372" y1="386" x2="372" y2="400" stroke="#8e44ad" stroke-width="2.2" stroke-linecap="round"/>
+<text x="372" y="420" font-size="12" text-anchor="middle" fill="#8e44ad" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">TMS</text>
+<text x="372" y="436" font-size="10" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→ J3.2</text>
+<rect x="461.0" y="202" width="34" height="26" rx="4" fill="#ffffff" stroke="#333" stroke-width="1.8"/>
+<text x="478" y="244" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">B3</text>
+<rect x="461.0" y="348" width="34" height="26" rx="4" fill="#ffffff" stroke="#333" stroke-width="1.8"/>
+<text x="478" y="340" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">A3</text>
+<line x1="478" y1="190" x2="478" y2="176" stroke="#888" stroke-width="2.2" stroke-linecap="round"/>
+<text x="478" y="152" font-size="12" text-anchor="middle" fill="#555" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">TDI</text>
+<text x="478" y="168" font-size="10" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→ Pi GPIO10</text>
+<line x1="478" y1="386" x2="478" y2="400" stroke="#888" stroke-width="2.2" stroke-linecap="round"/>
+<text x="478" y="420" font-size="12" text-anchor="middle" fill="#555" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">TDI</text>
+<text x="478" y="436" font-size="10" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→ J3.8</text>
+<rect x="567.0" y="202" width="34" height="26" rx="4" fill="#9aa0a6" stroke="#333" stroke-width="1.8"/>
+<text x="584" y="244" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">B4</text>
+<rect x="567.0" y="348" width="34" height="26" rx="4" fill="#9aa0a6" stroke="#333" stroke-width="1.8"/>
+<text x="584" y="340" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">A4</text>
+<line x1="584" y1="190" x2="584" y2="176" stroke="#9aa0a6" stroke-width="2.2" stroke-linecap="round"/>
+<text x="584" y="152" font-size="12" text-anchor="middle" fill="#666" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">TDO</text>
+<text x="584" y="168" font-size="10" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→ Pi GPIO9</text>
+<line x1="584" y1="386" x2="584" y2="400" stroke="#9aa0a6" stroke-width="2.2" stroke-linecap="round"/>
+<text x="584" y="420" font-size="12" text-anchor="middle" fill="#666" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">TDO</text>
+<text x="584" y="436" font-size="10" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→ J3.6</text>
+<rect x="673.0" y="202" width="34" height="26" rx="4" fill="#8b5a2b" stroke="#333" stroke-width="1.8"/>
+<text x="690" y="244" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">B5</text>
+<rect x="673.0" y="348" width="34" height="26" rx="4" fill="#8b5a2b" stroke="#333" stroke-width="1.8"/>
+<text x="690" y="340" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">A5</text>
+<line x1="690" y1="190" x2="690" y2="176" stroke="#8b5a2b" stroke-width="2.2" stroke-linecap="round"/>
+<text x="690" y="152" font-size="12" text-anchor="middle" fill="#8b5a2b" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">nRESET</text>
+<text x="690" y="168" font-size="10" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→ Pi GPIO24</text>
+<line x1="690" y1="386" x2="690" y2="400" stroke="#8b5a2b" stroke-width="2.2" stroke-linecap="round"/>
+<text x="690" y="420" font-size="12" text-anchor="middle" fill="#8b5a2b" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">nRESET</text>
+<text x="690" y="436" font-size="10" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→ J3.10</text>
+<rect x="779.0" y="202" width="34" height="26" rx="4" fill="#cfd6de" stroke="#333" stroke-width="1.8"/>
+<text x="796" y="244" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">B6</text>
+<rect x="779.0" y="348" width="34" height="26" rx="4" fill="#cfd6de" stroke="#333" stroke-width="1.8"/>
+<text x="796" y="340" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">A6</text>
+<text x="796" y="162" font-size="9.5" text-anchor="middle" fill="#9aa0a6" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">(spare)</text>
+<text x="796" y="420" font-size="9.5" text-anchor="middle" fill="#9aa0a6" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">(spare)</text>
+<rect x="885.0" y="202" width="34" height="26" rx="4" fill="#cfd6de" stroke="#333" stroke-width="1.8"/>
+<text x="902" y="244" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">B7</text>
+<rect x="885.0" y="348" width="34" height="26" rx="4" fill="#cfd6de" stroke="#333" stroke-width="1.8"/>
+<text x="902" y="340" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">A7</text>
+<text x="902" y="162" font-size="9.5" text-anchor="middle" fill="#9aa0a6" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">(spare)</text>
+<text x="902" y="420" font-size="9.5" text-anchor="middle" fill="#9aa0a6" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">(spare)</text>
+<rect x="991.0" y="202" width="34" height="26" rx="4" fill="#cfd6de" stroke="#333" stroke-width="1.8"/>
+<text x="1008" y="244" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">B8</text>
+<rect x="991.0" y="348" width="34" height="26" rx="4" fill="#cfd6de" stroke="#333" stroke-width="1.8"/>
+<text x="1008" y="340" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">A8</text>
+<text x="1008" y="162" font-size="9.5" text-anchor="middle" fill="#9aa0a6" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">(spare)</text>
+<text x="1008" y="420" font-size="9.5" text-anchor="middle" fill="#9aa0a6" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">(spare)</text>
+<rect x="1097.0" y="202" width="34" height="26" rx="4" fill="#111111" stroke="#333" stroke-width="1.8"/>
+<text x="1114" y="244" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">GND</text>
+<rect x="1097.0" y="348" width="34" height="26" rx="4" fill="#e8710a" stroke="#333" stroke-width="1.8"/>
+<text x="1114" y="340" font-size="12" text-anchor="middle" fill="#eaf2fa" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">OE</text>
+<line x1="1114" y1="190" x2="1114" y2="176" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<text x="1114" y="152" font-size="12" text-anchor="middle" fill="#111111" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">GND</text>
+<text x="1114" y="168" font-size="10" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→ common</text>
+<line x1="1114" y1="386" x2="1114" y2="400" stroke="#e8710a" stroke-width="2.2" stroke-linecap="round"/>
+<text x="1114" y="420" font-size="12" text-anchor="middle" fill="#e8710a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">OE</text>
+<text x="1114" y="436" font-size="10" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→ VB / GPIO23</text>
+<text x="98" y="136" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">B side · 3.3 V → Raspberry Pi ▲</text>
+<text x="98" y="456" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">A side · 1.8 V → Ten64 J3 ▼</text>
+<rect x="40" y="466" width="1160" height="126" rx="8" fill="#f4f7fa" stroke="#cdd6df" stroke-width="1.5"/>
+<text x="60" y="490" font-size="13.5" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">Notes</text>
+<circle cx="66" cy="510" r="3" fill="#1a1a1a"/>
+<text x="80" y="514" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">A-side = 1.8 V (VA ← J3.1 VTREF) → Ten64 J3.  B-side = 3.3 V (VB ← Pi 3V3) → Pi GPIO.  VCCA ≤ VCCB — do NOT swap (3.3 V on VA over-drives the 1.8 V J3).</text>
+<circle cx="66" cy="530" r="3" fill="#1a1a1a"/>
+<text x="80" y="534" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">Channels used: A1/B1=TCK · A2/B2=TMS · A3/B3=TDI · A4/B4=TDO · A5/B5=nRESET (same colour both sides). B6–B8 / A6–A8 are spare.</text>
+<circle cx="66" cy="550" r="3" fill="#1a1a1a"/>
+<text x="80" y="554" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">OE: tie HIGH to VB (3.3 V) to enable the shifter, or wire OE to a spare Pi GPIO (GPIO23/pin 16) to keep JTAG Hi-Z except during a debug session.</text>
+<circle cx="66" cy="570" r="3" fill="#1a1a1a"/>
+<text x="80" y="574" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">GND (top-right pin) = common ground — join Pi GND and J3 GND here. Keep OpenOCD `adapter speed` ≤ ~1 MHz. Far ends: see the Pi-header and J3 diagrams.</text>
+</svg>

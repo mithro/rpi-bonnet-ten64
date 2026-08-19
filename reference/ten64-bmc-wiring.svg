@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 1500" font-family="sans-serif">
+<rect x="0" y="0" width="1140" height="1500" rx="10" fill="#ffffff" stroke="#cfcfcf" stroke-width="2"/>
+<text x="570.0" y="38" font-size="21" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">Traverse Ten64  ↔  Raspberry Pi Zero W  —  “BMC” wiring</text>
+<text x="570.0" y="62" font-size="12.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">Wire colour = the harness colour. Bands group by function. console · power/reset/recovery · JTAG (via TXS0108E) · USB gadget · WiFi AP</text>
+<text x="60" y="92" font-size="13.5" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">TEN64  (P6 header · J3 JTAG · Internal-USB — 5 V + data)</text>
+<text x="700" y="92" font-size="13.5" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">RPi Zero W  (40-pin GPIO + OTG micro-USB)</text>
+<rect x="46" y="112" width="1048" height="118" rx="7" fill="#e8f0fb" stroke="#1565c0" stroke-width="1.2"/>
+<text x="60" y="130" font-size="12.5" text-anchor="start" fill="#1565c0" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">Serial console  →  crash / panic capture   (P6, ttyS0 @ 115200 8N1)</text>
+<text x="68" y="160" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">P6.11  CONSOLE_TXD</text>
+<text x="708" y="160" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">GPIO15  RXD  (pin 10)</text>
+<line x1="430" y1="156" x2="690" y2="156" stroke="#555" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="430" y1="156" x2="690" y2="156" stroke="#9aa0a6" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="156" r="4.5" fill="#9aa0a6" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="156" r="4.5" fill="#9aa0a6" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="150" font-size="17" text-anchor="middle" fill="#555" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→</text>
+<text x="560.0" y="172" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">grey wire · console out — the BMC logs this</text>
+<text x="68" y="200" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">P6.13  CONSOLE_RXD</text>
+<text x="708" y="200" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">GPIO14  TXD  (pin 8)</text>
+<line x1="430" y1="196" x2="690" y2="196" stroke="#555" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="430" y1="196" x2="690" y2="196" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="196" r="4.5" fill="#ffffff" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="196" r="4.5" fill="#ffffff" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="190" font-size="17" text-anchor="middle" fill="#555" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">←</text>
+<text x="560.0" y="212" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">white wire · keystrokes to U-Boot / login</text>
+<rect x="46" y="242" width="1048" height="158" rx="7" fill="#fbefdf" stroke="#c76a00" stroke-width="1.2"/>
+<text x="60" y="260" font-size="12.5" text-anchor="start" fill="#c76a00" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">Power / Reset / Recovery   (P6 → LPC804 MCU · Pi drives OPEN-DRAIN, active-low)</text>
+<text x="68" y="290" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">P6.4   PWR_BTN_N</text>
+<text x="708" y="290" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">GPIO17  (pin 11)</text>
+<line x1="430" y1="286" x2="690" y2="286" stroke="#8e44ad" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="286" r="4.5" fill="#8e44ad" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="286" r="4.5" fill="#8e44ad" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="280" font-size="17" text-anchor="middle" fill="#8e44ad" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">←</text>
+<text x="560.0" y="302" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">purple wire · power (soft ATX toggle)</text>
+<text x="68" y="330" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">P6.6   RST_BTN_N</text>
+<text x="708" y="330" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">GPIO27  (pin 13)</text>
+<line x1="430" y1="326" x2="690" y2="326" stroke="#1f6fe0" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="326" r="4.5" fill="#1f6fe0" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="326" r="4.5" fill="#1f6fe0" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="320" font-size="17" text-anchor="middle" fill="#1f6fe0" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">←</text>
+<text x="560.0" y="342" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">blue wire · reset (firmware holds ~5 s)</text>
+<text x="68" y="370" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">P6.24  GPIO_H / ADMIN</text>
+<text x="708" y="370" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">GPIO22  (pin 15)</text>
+<line x1="430" y1="366" x2="690" y2="366" stroke="#2f9e44" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="366" r="4.5" fill="#2f9e44" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="366" r="4.5" fill="#2f9e44" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="360" font-size="17" text-anchor="middle" fill="#2f9e44" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">←</text>
+<text x="560.0" y="382" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">green wire · recovery / ADMIN interrupt</text>
+<rect x="46" y="412" width="1048" height="278" rx="7" fill="#e9f4ea" stroke="#2f7d32" stroke-width="1.2"/>
+<text x="60" y="430" font-size="12.5" text-anchor="start" fill="#2f7d32" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">JTAG   (J3 = ARM 10-pin Cortex, 1.8 V — via the TXS0108E level shifter; OpenOCD bit-bang)</text>
+<text x="68" y="460" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">J3.4   TCK</text>
+<text x="708" y="460" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">GPIO11  (pin 23)</text>
+<line x1="430" y1="456" x2="690" y2="456" stroke="#1f6fe0" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="456" r="4.5" fill="#1f6fe0" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="456" r="4.5" fill="#1f6fe0" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="450" font-size="17" text-anchor="middle" fill="#1f6fe0" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">←</text>
+<text x="560.0" y="472" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">blue wire   (Pi→ten64, via shifter)</text>
+<text x="68" y="500" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">J3.2   TMS</text>
+<text x="708" y="500" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">GPIO25  (pin 22)</text>
+<line x1="430" y1="496" x2="690" y2="496" stroke="#8e44ad" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="496" r="4.5" fill="#8e44ad" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="496" r="4.5" fill="#8e44ad" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="490" font-size="17" text-anchor="middle" fill="#8e44ad" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">↔</text>
+<text x="560.0" y="512" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">purple wire (Pi→ten64, via shifter)</text>
+<text x="68" y="540" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">J3.8   TDI</text>
+<text x="708" y="540" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">GPIO10  (pin 19)</text>
+<line x1="430" y1="536" x2="690" y2="536" stroke="#555" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="430" y1="536" x2="690" y2="536" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="536" r="4.5" fill="#ffffff" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="536" r="4.5" fill="#ffffff" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="530" font-size="17" text-anchor="middle" fill="#555" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">←</text>
+<text x="560.0" y="552" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">white wire  (Pi→ten64, via shifter)</text>
+<text x="68" y="580" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">J3.6   TDO</text>
+<text x="708" y="580" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">GPIO9   (pin 21)</text>
+<line x1="430" y1="576" x2="690" y2="576" stroke="#555" stroke-width="6.0" stroke-linecap="round"/>
+<line x1="430" y1="576" x2="690" y2="576" stroke="#9aa0a6" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="576" r="4.5" fill="#9aa0a6" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="576" r="4.5" fill="#9aa0a6" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="570" font-size="17" text-anchor="middle" fill="#555" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→</text>
+<text x="560.0" y="592" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">grey wire   (ten64→Pi, via shifter)</text>
+<text x="68" y="620" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">J3.10  nRESET</text>
+<text x="708" y="620" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">GPIO24  (pin 18)</text>
+<line x1="430" y1="616" x2="690" y2="616" stroke="#8b5a2b" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="616" r="4.5" fill="#8b5a2b" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="616" r="4.5" fill="#8b5a2b" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="610" font-size="17" text-anchor="middle" fill="#8b5a2b" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">↔</text>
+<text x="560.0" y="632" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">brown wire · SRST, open-drain (optional)</text>
+<text x="68" y="660" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">J3.1  VTREF 1.8 V</text>
+<text x="708" y="660" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">3V3(red)·GND(blk)·OE(org)</text>
+<line x1="430" y1="656" x2="690" y2="656" stroke="#d0021b" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="656" r="4.5" fill="#d0021b" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="656" r="4.5" fill="#d0021b" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="650" font-size="17" text-anchor="middle" fill="#d0021b" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">↔</text>
+<text x="560.0" y="672" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">shifter power — VCCB = Pi 3V3 (pin 17), VCCA = VTREF</text>
+<rect x="46" y="702" width="1048" height="198" rx="7" fill="#e1f2f3" stroke="#00838f" stroke-width="1.2"/>
+<text x="60" y="720" font-size="12.5" text-anchor="start" fill="#00838f" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">USB  —  Pi OTG GADGET  →  ten64 Internal-USB  ·  (USB cable, not the colour harness)</text>
+<text x="68" y="750" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">int-USB  D+</text>
+<text x="708" y="750" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">OTG  D+</text>
+<line x1="430" y1="746" x2="690" y2="746" stroke="#00838f" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="746" r="4.5" fill="#00838f" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="746" r="4.5" fill="#00838f" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="740" font-size="17" text-anchor="middle" fill="#00838f" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">↔</text>
+<text x="560.0" y="762" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">g_ether + g_serial + g_mass_storage</text>
+<text x="68" y="790" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">int-USB  D−</text>
+<text x="708" y="790" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">OTG  D−</text>
+<line x1="430" y1="786" x2="690" y2="786" stroke="#00838f" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="786" r="4.5" fill="#00838f" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="786" r="4.5" fill="#00838f" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="780" font-size="17" text-anchor="middle" fill="#00838f" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">↔</text>
+<text x="560.0" y="802" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">USB 2.0 data pair</text>
+<text x="68" y="830" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">int-USB  VBUS</text>
+<text x="708" y="830" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">OTG  VBUS</text>
+<line x1="430" y1="826" x2="690" y2="826" stroke="#00838f" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="826" r="4.5" fill="#00838f" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="826" r="4.5" fill="#00838f" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="820" font-size="17" text-anchor="middle" fill="#00838f" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→</text>
+<text x="560.0" y="842" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">5 V — POWERS the Pi (host-powered, no extra part)</text>
+<text x="68" y="870" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">int-USB  GND</text>
+<text x="708" y="870" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">OTG  GND</text>
+<line x1="430" y1="866" x2="690" y2="866" stroke="#00838f" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="866" r="4.5" fill="#00838f" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="866" r="4.5" fill="#00838f" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="860" font-size="17" text-anchor="middle" fill="#00838f" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">↔</text>
+<rect x="46" y="912" width="1048" height="118" rx="7" fill="#fbeae8" stroke="#c0392b" stroke-width="1.2"/>
+<text x="60" y="930" font-size="12.5" text-anchor="start" fill="#c0392b" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">Power the BMC  (host-powered via the USB VBUS above — no extra part)</text>
+<text x="68" y="960" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">USB VBUS  (from the USB group)</text>
+<text x="708" y="960" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">5 V over the OTG cable</text>
+<line x1="430" y1="956" x2="690" y2="956" stroke="#c0392b" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="956" r="4.5" fill="#c0392b" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="956" r="4.5" fill="#c0392b" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="950" font-size="17" text-anchor="middle" fill="#c0392b" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">→</text>
+<text x="560.0" y="972" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">Zero W fits ~500 mA; 12V-buck only for Zero 2 W</text>
+<text x="68" y="1000" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">GND</text>
+<text x="708" y="1000" font-size="13" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">GND (pin 6/9/14…)</text>
+<line x1="430" y1="996" x2="690" y2="996" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="430" cy="996" r="4.5" fill="#111111" stroke="#333" stroke-width="0.7"/>
+<circle cx="690" cy="996" r="4.5" fill="#111111" stroke="#333" stroke-width="0.7"/>
+<text x="560.0" y="990" font-size="17" text-anchor="middle" fill="#111111" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">↔</text>
+<text x="560.0" y="1012" font-size="10.5" text-anchor="middle" fill="#6a6a6a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">black wire · common ground for ALL groups</text>
+<rect x="40" y="1046" width="1060" height="430" rx="8" fill="#f4f7fa" stroke="#cdd6df" stroke-width="1.5"/>
+<text x="60" y="1070" font-size="15" text-anchor="start" fill="#1a1a1a" font-weight="bold" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">Build notes</text>
+<circle cx="66" cy="1092" r="3" fill="#1a1a1a"/>
+<text x="80" y="1096" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">OPEN-DRAIN buttons: drive the Pi GPIO LOW = “press”, set it back to INPUT (Hi-Z) = “release”. Never output HIGH — it fights the MCU</text>
+<text x="80" y="1118" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">     pull-up and back-feeds the LPC804 while the ten64 is off. A ~330 Ω series R (or a small N-MOSFET / opto per line) is good insurance.</text>
+<circle cx="66" cy="1136" r="3" fill="#1a1a1a"/>
+<text x="80" y="1140" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">CONSOLE capture: run conserver or ser2net on the Pi; log ttyAMA0 with timestamps to persistent, rotated files + a RAM ring buffer, so a</text>
+<text x="80" y="1162" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">     panic right before power-loss survives. This is the ten64’s console=ttyS0 — U-Boot, kernel oops/panic and crash dumps all land here.</text>
+<circle cx="66" cy="1180" r="3" fill="#1a1a1a"/>
+<text x="80" y="1184" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">JTAG is 1.8 V: a DIGISHUO TXS0108E 8-ch module shifts it — VCCA = 1.8 V (J3.1 VTREF, the LOW side), VCCB = 3.3 V (Pi); OE→3V3 or a spare GPIO.</text>
+<text x="80" y="1206" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">     A1-5→J3 TCK/TMS/TDI/TDO/nRESET, B1-5→Pi GPIO11/25/10/9/24. TXS is open-drain-safe (nRESET OK). Keep OpenOCD adapter speed ≤ ~1 MHz. (See JTAG detail.)</text>
+<circle cx="66" cy="1224" r="3" fill="#1a1a1a"/>
+<text x="80" y="1228" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">OpenOCD: LS1088A is a Cortex-A53 DAP target — attaches over JTAG (aarch64 + CTI), but no ready-made Layerscape config exists; you</text>
+<text x="80" y="1250" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">     hand-write the TAP/DAP/CTI. Pi bit-bang pins (bcm2835gpio): tck=11 tms=25 tdi=10 tdo=9. J3 is a populated 1.27 mm 10-pin Cortex header.</text>
+<circle cx="66" cy="1268" r="3" fill="#1a1a1a"/>
+<text x="80" y="1272" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">JTAG adapter choice: Pi-GPIO + shifter keeps the single USB port FREE for the gadget link — recommended. A USB adapter with adjustable</text>
+<text x="80" y="1294" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">     VTREF (J-Link / Tigard / FT2232H) auto-matches 1.8 V and is easier, but competes for the OTG port. SWD-only ST-Link won’t work (this is JTAG).</text>
+<circle cx="66" cy="1312" r="3" fill="#1a1a1a"/>
+<text x="80" y="1316" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">USB gadget: Pi = composite device (RNDIS/ECM emergency net + ACM serial + mass-storage for recovery images). Simplest power = the port&#x27;s own VBUS —</text>
+<text x="80" y="1338" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">     a plain USB-A↔micro-USB cable powers the Pi AND carries the data (no Schottky, no back-power risk). A 12V→5V buck is only for a Zero 2 W / independent power.</text>
+<circle cx="66" cy="1356" r="3" fill="#1a1a1a"/>
+<text x="80" y="1360" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">WiFi AP: hostapd + dnsmasq on wlan0 = always-on management SSID for out-of-band control. Run the Zero W AP-only (concurrent AP+STA on</text>
+<text x="80" y="1382" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">     the BCM43438 is unreliable) — the fallback when all other ten64 connectivity is down.</text>
+<circle cx="66" cy="1400" r="3" fill="#1a1a1a"/>
+<text x="80" y="1404" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">RECOVERY, deeper: P6.24/ADMIN is a software IRQ; the real recovery boot is MCU RCW_SRC_SEL / U-Boot `run bootcmd_recovery` — the BMC</text>
+<text x="80" y="1426" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">     triggers that over the CONSOLE (interrupt U-Boot → select recovery) or via ten64-controller once the ten64 is up.</text>
+<circle cx="66" cy="1444" r="3" fill="#1a1a1a"/>
+<text x="80" y="1448" font-size="11.5" text-anchor="start" fill="#1a1a1a" font-weight="normal" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif">LEVELS: P6 + Pi GPIO are 3.3 V → direct, no shift. USB is standard 5 V VBUS + data. ONLY J3 JTAG is 1.8 V → the shifter above is the sole shifter.</text>
+</svg>
