@@ -92,6 +92,19 @@ PLACE = {
 
 TRACK_DEFAULT_W = 0.3
 
+# distance above the part centre for a horizontal reference label,
+# applied to rotated passives whose lib ref position would collide
+# with the neighbouring part in dense rows
+REF_ABOVE = {}
+for _r in ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10",
+           "R11", "R13", "C1", "C2", "C3", "C4", "C5", "C6", "C8", "C9",
+           "LED1", "LED2"]:
+    REF_ABOVE[_r] = 1.6
+REF_ABOVE["D3"] = 2.4
+REF_ABOVE["D1"] = 2.1
+REF_ABOVE["C7"] = 2.6
+REF_ABOVE["L1"] = 3.0
+
 
 # ---------------------------------------------------------------------------
 def build_nets() -> dict[str, int]:
@@ -229,6 +242,19 @@ def place_footprint(fp_id: str, ref: str, value: str, x, y, rot,
             pname = item[1]
             if pname == "Reference":
                 item[2] = ref
+                if ref in REF_ABOVE:
+                    import math as _m
+                    a = REF_ABOVE[ref]
+                    th = _m.radians(rot)
+                    # local coords that land at (0, -a) after rotation
+                    dx = round(-(-a) * _m.sin(th), 3)
+                    dy = round((-a) * _m.cos(th), 3)
+                    at = child(item, "at")
+                    at[1], at[2] = dx, dy
+                    while len(at) > 3:
+                        at.pop()
+                    result.append(item)
+                    continue
             elif pname == "Value":
                 item[2] = value
             fix_angles(item)
