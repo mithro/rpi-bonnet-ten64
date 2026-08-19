@@ -80,7 +80,7 @@ def snap(v: float) -> float:
 
 PLACE = {ref: (snap(x), snap(y), rot) for ref, (x, y, rot) in PLACE.items()}
 
-FLAG_AREA = [(snap(340 + 12 * i), snap(265)) for i in range(len(PWR_FLAG_NETS))]
+FLAG_AREA = [(snap(55 + 12 * i), snap(266)) for i in range(len(PWR_FLAG_NETS))]
 
 
 def rot_vec(dx: float, dy: float, theta: float) -> tuple[float, float]:
@@ -208,8 +208,9 @@ def power_symbol(out, net, lib_id, x, y, key, rot=0):
     if lib_id != "power:PWR_FLAG":
         natural = (0, -1) if net in ("+3V3", "+5V") else (0, 1)
         gx, gy = rot_vec(natural[0], natural[1], rot)
-        # property text inherits the symbol rotation -> counter-rotate
-        crot = (360 - rot) % 360
+        # property text inherits the symbol rotation -> counter-rotate.
+        # (for 180 the naive compensation renders upside-down; 0 is right)
+        crot = 0 if rot == 180 else (360 - rot) % 360
         if abs(gx) > 0.5:          # sideways glyph: text past the tip
             vx = x + gx * 5.3
             vj = "left" if gx > 0 else "right"
@@ -356,8 +357,10 @@ def main():
         power_symbol(out, "PWR_FLAG", "power:PWR_FLAG", fx, fy, key)
         wire(out, fx, fy, fx, fy + 2.54, key)
         if net in POWER_SYMBOL_NETS:
+            # rails point down, away from the flag, so their text clears it
+            srot = 180 if net in ("+3V3", "+5V") else 0
             power_symbol(out, net, POWER_SYMBOL_NETS[net], fx, fy + 2.54,
-                         key + ".sym")
+                         key + ".sym", rot=srot)
         else:
             global_label(out, net, fx, fy + 2.54, 270, key)
 
