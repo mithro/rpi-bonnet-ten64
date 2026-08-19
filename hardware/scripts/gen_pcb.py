@@ -19,9 +19,13 @@ import kicad_lib as K
 from netlist import COMPONENTS, NC
 
 try:
-    from routing import SILK_TEXTS, TRACKS, VIAS
+    from routing import TRACKS, VIAS
 except ImportError:  # stage 1: placement only
-    TRACKS, VIAS, SILK_TEXTS = [], [], []
+    TRACKS, VIAS = [], []
+try:
+    from silk import SILK_TEXTS
+except ImportError:
+    SILK_TEXTS = []
 
 PROJECT = "rpi-bonnet-ten64"
 NS = uuid.UUID("87654321-4321-8765-4321-876543218765")

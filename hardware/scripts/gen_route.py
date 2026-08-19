@@ -236,17 +236,15 @@ def astar(seeds, targets, layers_pass, allow_via):
 LAYER_NAMES = ["F.Cu", "B.Cu"]
 
 
-def route_all(order, by_net, pads, nets, stub_tracks, stub_tip):
-    tracks = list(stub_tracks)
-    vias = []     # (nid, (x,y))
+def route_net(w, netname, by_net, pads, nets, stub_tip, tracks, vias):
+    """Route every connection of one net into tracks/vias (mutated).
+
+    Returns [(netname, ref, pad)] for connections that could not route.
+    """
     failed = []
-    cur_w = None
-    maps = None
-    for (w, netname) in order:
+    if True:
         hw = w / 2
-        if w != cur_w or maps is None:
-            cur_w = w
-            maps = build_maps(pads, tracks, vias, nets, hw)
+        maps = build_maps(pads, tracks, vias, nets, hw)
         nid = nets[netname]
         layers_pass = {0: None, 1: None}
         pl = {ln: maps[ln].passable(nid) for ln in LAYER_NAMES}
@@ -339,7 +337,70 @@ def route_all(order, by_net, pads, nets, stub_tracks, stub_tip):
             layers_pass[0] = pl["F.Cu"]
             layers_pass[1] = pl["B.Cu"]
 
+    return failed
+
+
+def route_all(order, by_net, pads, nets, stub_tracks, stub_tip):
+    tracks = list(stub_tracks)
+    vias = []
+    failed = []
+    for (w, netname) in order:
+        failed += route_net(w, netname, by_net, pads, nets, stub_tip,
+                            tracks, vias)
     return tracks, vias, failed
+
+
+def ripup_repair(tracks, vias, failed, net_w, by_net, pads, nets,
+                 stub_tracks, stub_tip, rng, iters=250):
+    """Local search: tear out nets blocking a failed connection's region
+    and reroute (failed net first). Keeps the best solution seen."""
+    import copy
+    best = (list(tracks), list(vias), list(failed))
+    cur_t, cur_v, cur_f = list(tracks), list(vias), list(failed)
+    for it in range(iters):
+        if not cur_f:
+            break
+        netname = cur_f[it % len(cur_f)][0]
+        ps = by_net[netname]
+        bx0 = min(p["x"] for p in ps) - 3
+        bx1 = max(p["x"] for p in ps) + 3
+        by0 = min(p["y"] for p in ps) - 3
+        by1 = max(p["y"] for p in ps) + 3
+        nid = nets[netname]
+        cand = set()
+        for (tn, lay, w, (ax, ay), (bx, by_)) in cur_t:
+            if tn == nid or tn not in net_w.values():
+                pass
+            if tn != nid and (bx0 <= ax <= bx1 and by0 <= ay <= by1
+                              or bx0 <= bx <= bx1 and by0 <= by_ <= by1):
+                cand.add(tn)
+        id2name = {nets[n]: n for n in net_w}
+        cand = [id2name[c] for c in cand if c in id2name]
+        victims = rng.sample(cand, min(2, len(cand))) if cand else []
+        redo = [netname] + victims
+        redo_ids = {nets[n] for n in redo}
+        nt = [t for t in cur_t if t[0] not in redo_ids]
+        nv = [v for v in cur_v if v[0] not in redo_ids]
+        for st in stub_tracks:            # re-seed fanout stubs
+            if st[0] in redo_ids:
+                nt.append(st)
+        nf = [f for f in cur_f if f[0] not in redo]
+        order = sorted(redo, key=lambda n: rng.random())
+        # failed net first
+        order.remove(netname)
+        order.insert(0, netname)
+        for n in order:
+            nf += route_net(net_w[n], n, by_net, pads, nets, stub_tip,
+                            nt, nv)
+        if len(nf) <= len(cur_f):
+            cur_t, cur_v, cur_f = nt, nv, nf
+            if len(nf) < len(best[2]):
+                best = (list(nt), list(nv), list(nf))
+                print(f"  ripup iter {it}: {len(nf)} failures "
+                      f"{sorted(set(x[0] for x in nf))}")
+            if not nf:
+                break
+    return best
 
 
 def main():
@@ -383,7 +444,7 @@ def main():
     # next round (accumulating), until everything routes or we give up.
     best = None
     boost: dict[str, int] = {}
-    for attempt in range(40):
+    for attempt in range(12):
         order = []
         rng = random.Random(attempt)
         for (w, cls) in classes:
@@ -401,6 +462,16 @@ def main():
         for (netname, _r, _p) in failed:
             boost[netname] = boost.get(netname, 0) + 1
     tracks, vias, failed = best
+
+    if failed:
+        net_w = {}
+        for (w, cls) in classes:
+            for n in cls:
+                net_w[n] = w
+        print(f"rip-up repair from {len(failed)} failures...")
+        tracks, vias, failed = ripup_repair(
+            tracks, vias, failed, net_w, by_net, pads, nets,
+            stub_tracks, stub_tip, random.Random(7), iters=300)
 
     # write routing.py
     net_names = {v: k for k, v in nets.items()}
