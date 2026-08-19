@@ -48,21 +48,21 @@ PLACE = {
     "JP1": (252, 140, 0),
     # decoupling row
     "C1": (150, 90, 0), "C2": (165, 90, 0), "C3": (180, 90, 0),
-    "C4": (195, 90, 0),
+    "C4": (200, 90, 0),
     # series resistors
     "R1": (85, 195, 0), "R2": (99, 195, 0), "R3": (113, 195, 0),
     "R4": (127, 195, 0), "R5": (141, 195, 0), "R6": (155, 195, 0),
     # buck converter chain
     "J6": (55, 225, 0),
     "D1": (80, 222.54, 180),          # anode left (+12V), cathode right
-    "C5": (88, 240, 0), "C6": (107, 240, 0),
+    "C5": (88, 240, 0), "C6": (104, 240, 0),
     "U3": (130, 225, 0),
     "D3": (155, 245, 0),              # K left = SW_NODE, A right = GND
     "L1": (160, 220, 0),              # vertical: 1 top SW_NODE, 2 bot 5V_BUCK
-    "C7": (172, 240, 0), "C8": (198, 240, 0),
-    "JP2": (215, 225, 0),
+    "C7": (176, 240, 0), "C8": (202, 240, 0),
+    "JP2": (224, 225, 0),
     "R11": (230, 240, 0), "LED1": (243, 255, 0),
-    "R13": (260, 240, 0), "LED2": (273, 255, 0),
+    "R13": (260, 240, 0), "LED2": (280, 255, 0),
     # GPS / UART swap / aux
     "J4": (310, 60, 0),
     "J8": (352, 60, 0),
@@ -71,7 +71,7 @@ PLACE = {
     "J7": (310, 135, 0),
     "JP3": (310, 175, 0), "R10": (341, 175, 0),
     # test points
-    "TP1": (355, 220, 0), "TP4": (385, 220, 0),
+    "TP1": (355, 220, 0), "TP2": (385, 220, 0),
 }
 
 def snap(v: float) -> float:
@@ -240,7 +240,7 @@ def main():
     out.add('\t\t(title "RPi Zero W bonnet for Traverse Ten64 BMC")')
     out.add('\t\t(date "2026-08-19")')
     out.add('\t\t(rev "0")')
-    out.add('\t\t(comment 1 "Replaces the discrete BMC/GPS harness - see reference/ docs")')
+    out.add('\t\t(comment 1 "Replaces the discrete BMC/GPS harness - see the reference/ directory")')
     out.add('\t\t(comment 2 "JTAG A-side is 1.8V from J3 VTREF. Never tie 3V3_T64 to +3V3.")')
     out.add('\t)')
 
@@ -281,8 +281,8 @@ def main():
             text_spec = {"ref": (x0, bbox[0] - 2.54, None),
                          "val": (x0, bbox[1] + 3.81, None)}
         elif vertical2:
-            text_spec = {"ref": (x0 - 2.3, y0, "right"),
-                         "val": (x0 + 2.3, y0, "left")}
+            text_spec = {"ref": (x0 - 2.8, y0, "right"),
+                         "val": (x0 + 2.8, y0, "left")}
         elif horizontal2:
             text_spec = {"ref": (x0, y0 - 2.9, None),
                          "val": (x0, y0 + 2.9, None)}
@@ -290,12 +290,14 @@ def main():
             # anchor at the top-right corner of the body, offset right of
             # the supply-rail stubs/glyphs when the chip has top pins
             has_top = any(d[1] < -0.1 for d in dirs)
-            tx = x0 + 13 if has_top else x0
-            # without top pins the body outline extends above the top
-            # pin, so lift the text clear of the border line
-            oy = 0 if has_top else 5.12
-            text_spec = {"ref": (tx, bbox[0] - 5.04 - oy, None),
-                         "val": (tx, bbox[0] - 2.5 - oy, None)}
+            if has_top:
+                text_spec = {"ref": (x0 + 13, bbox[0] - 5.04, None),
+                             "val": (x0 + 13, bbox[0] - 2.5, None)}
+            else:
+                # no top pins: hanging labels from parts above collide
+                # with floating text, so anchor below-right instead
+                text_spec = {"ref": (x0 + 4.5, bbox[1] + 3.5, "left"),
+                             "val": (x0 + 4.5, bbox[1] + 6.1, "left")}
         ovr = TEXT_OVERRIDES.get(ref, {})
         if "val" in ovr and text_spec.get("val"):
             text_spec["val"] = ovr["val"]
@@ -305,7 +307,7 @@ def main():
                         dnp=comp.get("dnp", False), bbox=bbox,
                         text_spec=text_spec)
         if comp.get("size"):
-            sx_, sy_ = ovr.get("note", (x0, bbox[1] + 6.35))
+            sx_, sy_ = ovr.get("note", (x0, bbox[1] + 7.1))
             out.add(f'\t(text "{comp["size"]}"')
             out.add('\t\t(exclude_from_sim no)')
             out.add(f'\t\t(at {fmt(sx_)} {fmt(sy_)} 0)')
@@ -366,7 +368,8 @@ def main():
 
     # ---- annotations ------------------------------------------------------
     notes = [
-        (300, 112, "J5: jumper cols 1+2 = NORM,\\ncols 3+4 = SWAP (GPS TX/RX)"),
+        (52, 258.5, "ERC power flags"),
+        (300, 112, "J5 NORM: jumpers on pins 1-2 + 3-4\\nJ5 SWAP: jumpers on pins 5-6 + 7-8"),
         (325, 38, "J8: CC1101 433MHz module on Pi SPI1\\n(spidev1.0, cs0_pin=16)"),
         (300, 195, "JP3: fit jumper to feed\\nGPS PPS to Pi GPIO26"),
         (100, 259, "JP2: fit ONLY when the 12V buck powers the Pi\\n(never together with USB power)"),

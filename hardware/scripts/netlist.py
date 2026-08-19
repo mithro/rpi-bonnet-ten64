@@ -98,7 +98,7 @@ COMPONENTS = [
          footprint="Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical",
          lcsc="C492421", assemble=False,
          size="2x4 header, 2.54mm pitch",
-         desc="Jumper cols 1+2 = NORM, cols 3+4 = SWAP (GPS TX/RX)",
+         desc="NORM = jumpers on pins 1-2 + 3-4; SWAP = pins 5-6 + 7-8 (GPS TX/RX)",
          pins={"1": "T64_TXD", "2": "GPS_RXD",
                "3": "T64_RXD", "4": "GPS_TXD",
                "5": "T64_TXD", "6": "GPS_TXD",
@@ -288,7 +288,7 @@ COMPONENTS = [
     dict(ref="TP1", lib="Connector:TestPoint", value="GND",
          footprint="TestPoint:TestPoint_THTPad_1.5x1.5mm_Drill0.7mm",
          lcsc="", assemble=False, desc="", pins={"1": "GND"}),
-    dict(ref="TP4", lib="Connector:TestPoint", value="3V3_T64",
+    dict(ref="TP2", lib="Connector:TestPoint", value="3V3_T64",
          footprint="TestPoint:TestPoint_THTPad_1.5x1.5mm_Drill0.7mm",
          lcsc="", assemble=False, desc="", pins={"1": "3V3_T64"}),
 ]
@@ -325,6 +325,11 @@ LABEL_SHAPES = {
     ("J3", "8"): "input", ("J3", "10"): "input",
     # J4 -- GPS module
     ("J4", "1"): "output", ("J4", "2"): "output", ("J4", "3"): "input",
+    # J5 -- UART swap block (flow through the jumpers)
+    ("J5", "1"): "input", ("J5", "5"): "input",
+    ("J5", "2"): "output", ("J5", "8"): "output",
+    ("J5", "4"): "input", ("J5", "6"): "input",
+    ("J5", "3"): "output", ("J5", "7"): "output",
     # J7 -- aux GPIO breakout
     ("J7", "1"): "bidirectional", ("J7", "2"): "bidirectional",
     ("J7", "3"): "bidirectional", ("J7", "4"): "bidirectional",

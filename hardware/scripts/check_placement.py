@@ -27,6 +27,14 @@ def rot_pt(x, y, theta):
     return (x * c + y * s, -x * s + y * c)
 
 
+# effective courtyard overrides (footprint-local bbox) for parts whose
+# real body is bigger than the generic footprint -- J2's IDC shroud.
+CT_OVERRIDES = {
+    "Connector_PinHeader_1.27mm:PinHeader_2x13_P1.27mm_Vertical":
+        (-1.7, -2.7, 3.0, 17.9),
+}
+
+
 def fp_geometry(fp_id):
     lib, name = fp_id.split(":")
     fp = sexpdata.loads(
@@ -61,6 +69,8 @@ def fp_geometry(fp_id):
                                 cxs.append(float(xy[1]))
                                 cys.append(float(xy[2]))
     crt = (min(cxs), min(cys), max(cxs), max(cys)) if cxs else None
+    if fp_id in CT_OVERRIDES:
+        crt = CT_OVERRIDES[fp_id]
     return crt, pads, tht
 
 

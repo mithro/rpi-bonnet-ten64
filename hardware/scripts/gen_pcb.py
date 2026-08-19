@@ -29,7 +29,7 @@ TEMPLATE = Path("/snap/kicad/current/usr/share/kicad/template/"
                 "RaspberryPi-uHAT/RaspberryPi-uHAT.kicad_pcb")
 DEST = Path("../rpi-bonnet-ten64.kicad_pcb")
 
-BOARD = dict(x0=100.0, y0=70.0, x1=165.0, y1=100.0)
+BOARD = dict(x0=100.0, y0=70.0, x1=165.0, y1=105.5)
 
 
 def uid(*parts: str) -> str:
@@ -41,50 +41,48 @@ def uid(*parts: str) -> str:
 # J1 fixed by template at (108.37, 74.77, -90) on B.Cu.
 PLACE = {
     # top side ------------------------------------------------------------
-    "J2": (117.2, 96.0, 90),      # IDC pin1 bottom-left; even row y=93.66
+    "J2": (122.0, 101.6, 90),     # 1.27mm 2x13; odd row y=101.6, even 100.33
     "J3": (156.0, 80.0, 0),       # 1.27mm JTAG, vertical, right-mid
     "J4": (162.3, 81.2, 0),       # GPS 1x5 down the right edge
     "J5": (149.0, 80.3, 0),       # UART swap 2x4
     "J6": (105.2, 89.4, 0),       # 12V XH, bottom-left
-    "J7": (119.5, 76.9, 90),      # AUX 1x8 (DNP) just below the J1 row
+    "J7": (120.0, 94.2, 90),      # spare Ten64 GPIO 1x8
+    "J8": (117.6, 76.85, 90),     # CC1101 socket, north strip
     "JP1": (104.9, 80.7, 0),      # EEPROM write-enable
     "JP2": (108.9, 80.7, 0),      # buck 5V link (near J1 pins 2/4)
+    "JP3": (155.3, 91.5, 0),      # GPS PPS -> Pi GPIO26
     "U1": (131.0, 84.3, 0),       # TXS0108E
     "U2": (140.5, 82.0, 0),       # EEPROM
     "C1": (124.9, 84.0, 90),
-    "C2": (128.2, 79.8, 0),
+    "C2": (128.6, 79.8, 0),
     "C3": (131.8, 79.8, 0),
     "C4": (134.9, 79.8, 0),
-    "R1": (113.5, 80.3, 90),
-    "R2": (115.5, 80.3, 90),
-    "R3": (117.5, 80.3, 90),
-    "R4": (119.5, 80.3, 90),
-    "R5": (121.5, 80.3, 90),
-    "R6": (123.5, 80.3, 90),
+    "C9": (114.9, 79.9, 90),
+    "R1": (112.0, 88.3, 90),
+    "R2": (114.0, 88.3, 90),
+    "R3": (116.0, 88.3, 90),
+    "R4": (118.0, 88.3, 90),
+    "R5": (120.0, 88.3, 90),
+    "R6": (122.0, 88.3, 90),
     "R7": (139.6, 86.0, 0),
     "R8": (143.0, 86.0, 0),
     "R9": (146.0, 88.15, 90),
     "R10": (158.2, 88.0, 90),
-    "R12": (156.2, 88.0, 90),
     "R11": (101.9, 80.7, 90),
     "LED1": (101.9, 84.3, 90),
-    "R13": (157.6, 92.3, 90),
-    "LED2": (156.6, 94.9, 0),
-    "TP1": (112.4, 88.1, 0),
-    "TP2": (115.7, 88.1, 0),
-    "TP3": (119.0, 88.1, 0),
-    "TP4": (163.3, 78.0, 0),
-    "TP5": (122.3, 88.1, 0),
-    "TP6": (155.0, 91.2, 0),
+    "R13": (158.2, 92.8, 90),
+    "LED2": (156.6, 97.1, 0),
+    "TP1": (125.9, 88.3, 0),
+    "TP2": (163.3, 78.0, 0),
     # back side (12V buck) --------------------------------------------------
     "D1": (104.5, 86.2, 0, "B"),
     "C5": (111.2, 84.8, 90, "B"),
     "C6": (113.5, 84.8, 90, "B"),
-    "U3": (118.3, 83.0, 0, "B"),
-    "D3": (124.5, 82.0, 90, "B"),
-    "L1": (130.8, 82.8, 0, "B"),
-    "C7": (132.8, 89.6, 0, "B"),
-    "C8": (139.5, 83.5, 90, "B"),
+    "U3": (118.3, 83.3, 0, "B"),
+    "D3": (128.2, 83.5, 90, "B"),
+    "L1": (134.5, 83.5, 0, "B"),
+    "C7": (133.0, 90.3, 0, "B"),
+    "C8": (140.9, 83.5, 90, "B"),
 }
 
 TRACK_DEFAULT_W = 0.3
@@ -321,11 +319,22 @@ def main():
             j1 = re.sub(r'\(pad "(\d+)" thru_hole (\w+)', add_net, j1)
             out.append("\t" + j1)
 
-    # board outline + any Edge.Cuts graphics from template
-    for ch in chunks:
-        if ch.startswith(("(gr_line", "(gr_arc", "(gr_rect", "(gr_circle")) \
-                and "Edge.Cuts" in ch:
-            out.append("\t" + ch)
+    # board outline: 65 x 35.5 rounded-rect (r=3). The bottom edge
+    # overhangs the Pi by 5.5mm; holes and J1 stay in uHAT positions.
+    def _edge(item):
+        out.append(f'\t({item} (stroke (width 0.05) (type solid)) '
+                   f'(layer "Edge.Cuts") '
+                   f'(uuid "{uid("edge", item)}"))')
+    x0, y0, x1, y1 = BOARD["x0"], BOARD["y0"], BOARD["x1"], BOARD["y1"]
+    r = 3.0
+    _edge(f'gr_line (start {x0+r} {y0}) (end {x1-r} {y0})')
+    _edge(f'gr_arc (start {x1-r} {y0}) (mid {x1-0.879} {y0+0.879}) (end {x1} {y0+r})')
+    _edge(f'gr_line (start {x1} {y0+r}) (end {x1} {y1-r})')
+    _edge(f'gr_arc (start {x1} {y1-r}) (mid {x1-0.879} {y1-0.879}) (end {x1-r} {y1})')
+    _edge(f'gr_line (start {x1-r} {y1}) (end {x0+r} {y1})')
+    _edge(f'gr_arc (start {x0+r} {y1}) (mid {x0+0.879} {y1-0.879}) (end {x0} {y1-r})')
+    _edge(f'gr_line (start {x0} {y1-r}) (end {x0} {y0+r})')
+    _edge(f'gr_arc (start {x0} {y0+r}) (mid {x0+0.879} {y0+0.879}) (end {x0+r} {y0})')
 
     # our footprints
     for comp in COMPONENTS:

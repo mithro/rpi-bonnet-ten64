@@ -17,7 +17,7 @@ from netlist import COMPONENTS, NC
 from pads import all_pads
 
 # board + grid ---------------------------------------------------------------
-X0, Y0, X1, Y1 = 100.0, 70.0, 165.0, 100.0
+X0, Y0, X1, Y1 = 100.0, 70.0, 165.0, 105.5
 P = 0.125                     # grid pitch (mm)
 NX = int(round((X1 - X0) / P)) + 1
 NY = int(round((Y1 - Y0) / P)) + 1
@@ -135,7 +135,7 @@ def build_maps(pads, tracks, vias, nets, hw):
             m.claim_rect(hx - r, hy - r, hx + r, hy + r, MANY)
         # rounded corners (r=3): block the corner squares outside the arc
         for (ccx, ccy, sx, sy) in [(103, 73, -1, -1), (162, 73, 1, -1),
-                                   (103, 97, -1, 1), (162, 97, 1, 1)]:
+                                   (103, 102.5, -1, 1), (162, 102.5, 1, 1)]:
             for dx in range(0, int(3.5 / P)):
                 for dy in range(0, int(3.5 / P)):
                     x = ccx + sx * dx * P
