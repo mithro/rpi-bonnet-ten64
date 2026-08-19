@@ -39,10 +39,9 @@ produces `hardware/fab/`:
 | `BOM-handsolder.csv` | parts you fit yourself (below) |
 
 Notes for the JLC order form:
-- Economic PCBA assembles the **top** SMD parts. The 8 underside buck
-  parts (D1, C5, C6, U3, D3, L1, C7, C8) are hand-soldered — they are
-  ordinary 0603/0805/SMA/SOIC parts, 10 minutes per board. (Standard
-  PCBA can do both sides if you prefer.)
+- All components are on the top side: economic PCBA assembles every
+  SMD part in one pass; only the through-hole connectors are
+  hand-soldered.
 - Check part rotations in the JLC preview — generated CPL rotations
   often need the usual nudge, especially U1/U2/U3 pin 1 and D1/D3
   polarity.
@@ -65,8 +64,8 @@ Notes for the JLC order form:
 1. Visual: U1/U2/U3 pin 1, D1/D3 band, C7 tantalum polarity stripe.
 2. Before mating anything: 12 V into J6 → 5.0 V on JP2 pin 1 (5V_BUCK),
    LED1 off (JP2 open — no path to the Pi rail yet).
-3. Solder the bonnet onto the Pi's 40-pin header (bonnet on top,
-   observe ≥ 6 mm clearance under it for the underside parts).
+3. Solder the bonnet onto the Pi's 40-pin header (bonnet on top;
+   the underside is bare, so seating height is uncritical).
 4. Power the Pi over USB-OTG first (JP2 **open**): LED1 on, EEPROM
    visible at i2c addr 0x50 on the ID pins.
 5. Program the HAT EEPROM: jumper JP1, flash, remove JP1.

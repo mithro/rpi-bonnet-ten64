@@ -7,7 +7,9 @@ uHAT-form-factor PCB soldered onto the Raspberry Pi Zero W 40-pin header.
 Form factor: based on the Raspberry Pi uHAT outline but extended to
 **65 × 35.5 mm** (the bottom edge overhangs the Pi by 5.5 mm) to fit the
 CC1101 socket and the spare-GPIO header; the 4 × M2.5 holes and the
-40-pin header stay in the Pi-aligned uHAT positions. 2-layer; connectors and signal
+40-pin header stay in the Pi-aligned uHAT positions. **All components
+are on the top side** — one-pass economic SMT assembly, nothing under
+the board. 2-layer; connectors and signal
 parts on top, the 12 V buck section on the underside (it fits in the
 gap above the Pi; tallest part is the 3.1 mm tantalum). Fab + assembly:
 JLCPCB economic SMT for the top-side SMD parts; the 8 underside buck
@@ -192,8 +194,7 @@ Fixed-5 V version → no feedback divider, no compensation parts.
 - SW → L1 33 µH (≥ 2 A Isat) → `5V_BUCK`; D3 SS34 catch diode SW→GND.
 - COUT: 220 µF/10 V tantalum 7343 (AVX TAJD227K010RNJ, ~500 mΩ ESR —
   suits the XL1509's voltage-mode loop, which is characterised with
-  non-ceramic output caps) + 22 µF MLCC. Tantalum chosen over the
-  original 5.4 mm electrolytic for underside height (3.1 mm).
+  non-ceramic output caps) + 22 µF MLCC.
 - Output feeds JP2 → `+5V`. Load is a Zero W (~150 mA avg, <1 A peak).
 
 ## Passives / misc
@@ -214,7 +215,7 @@ Fixed-5 V version → no feedback divider, no compensation parts.
 | C4 | 100 nF 0603 | U2 |
 | C5 | 10 µF 25 V 1206 | buck in |
 | C6 | 100 nF 0603 | buck in HF |
-| C7 | 220 µF 10 V tantalum 7343 | buck out (back side) |
+| C7 | 220 µF 10 V tantalum 7343 | buck out |
 | C8 | 22 µF 0805 | buck out MLCC |
 | D1 | SS34 (SMA) | reverse-polarity series, 12 V in |
 | D3 | SS34 (SMA) | buck catch diode |
