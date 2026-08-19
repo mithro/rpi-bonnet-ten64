@@ -103,15 +103,15 @@ Order matches the README + harness: 1 `PPS_GPS`, 2 `GPS_TXD`,
 
 ### J5 — UART swap header (2×4, 2.54 mm + 2 jumpers)
 
-Fixes a swapped GPS TX/RX without cutting traces. Columns are jumpered
-vertically (top row = Ten64 UART0 side, bottom row = GPS side):
+Fixes a swapped GPS TX/RX without cutting traces. Each jumper bridges
+an adjacent pin pair:
 
-| Col | Top pin | Bottom pin | Meaning |
-|----:|---------|-----------|---------|
-| 1 (pins 1/2) | `T64_TXD` | `GPS_RXD` | **NORM** — fit jumpers on cols 1+2 |
-| 2 (pins 3/4) | `T64_RXD` | `GPS_TXD` | |
-| 3 (pins 5/6) | `T64_TXD` | `GPS_TXD` | **SWAP** — fit jumpers on cols 3+4 |
-| 4 (pins 7/8) | `T64_RXD` | `GPS_RXD` | |
+| Pin pair | Bridges | Meaning |
+|---------:|---------|---------|
+| 1–2 | `T64_TXD` ↔ `GPS_RXD` | **NORM** — jumpers on 1–2 and 3–4 |
+| 3–4 | `T64_RXD` ↔ `GPS_TXD` | |
+| 5–6 | `T64_TXD` ↔ `GPS_TXD` | **SWAP** — jumpers on 5–6 and 7–8 |
+| 7–8 | `T64_RXD` ↔ `GPS_RXD` | |
 
 ### J6 — 12 V input (JST-XH 2-pin, keyed)
 
@@ -218,7 +218,7 @@ Fixed-5 V version → no feedback divider, no compensation parts.
 | C8 | 22 µF 0805 | buck out MLCC |
 | D1 | SS34 (SMA) | reverse-polarity series, 12 V in |
 | D3 | SS34 (SMA) | buck catch diode |
-| TP1, TP4 | THT loop pads | GND, `3V3_T64` (1V8 at J3.1; 5V_BUCK at JP2.1; PPS at JP3.1; extra GND at J2.1/2/25/26) |
+| TP1, TP2 | THT loop pads | GND, `3V3_T64` (1V8 at J3.1; 5V_BUCK at JP2.1; PPS at JP3.1; extra GND at J2.1/2/25/26) |
 | C9 | 100 nF 0603 | J8 CC1101 socket decoupling |
 
 ## Console / UART routing
