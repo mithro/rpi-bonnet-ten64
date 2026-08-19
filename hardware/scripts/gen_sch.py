@@ -261,13 +261,12 @@ def main():
             text_spec = {"ref": (x0, y0 - 2.9, None),
                          "val": (x0, y0 + 2.9, None)}
         else:                      # ICs
+            # anchor at the top-right corner of the body, offset right of
+            # the supply-rail stubs/glyphs when the chip has top pins
             has_top = any(d[1] < -0.1 for d in dirs)
-            off = 12 if has_top else 3.3
-            # offset right when top power stubs exist so the text clears
-            # the vertical rail labels above the chip
             tx = x0 + 13 if has_top else x0
-            text_spec = {"ref": (tx, bbox[0] - off - 2.54, None),
-                         "val": (tx, bbox[0] - off, None)}
+            text_spec = {"ref": (tx, bbox[0] - 5.04, None),
+                         "val": (tx, bbox[0] - 2.5, None)}
         symbol_instance(out, ref, comp["lib"], comp["value"],
                         comp["footprint"], place, extra,
                         sorted({p["number"] for p in pins}, key=lambda n: (len(n), n)),
