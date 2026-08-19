@@ -4,8 +4,10 @@ Replaces the discrete-wired BMC harness documented in `../reference/`
 (`ten64-bmc-runbook.md`, `ten64-pps-gpio-plan.md`) with a single
 uHAT-form-factor PCB soldered onto the Raspberry Pi Zero W 40-pin header.
 
-Form factor: Raspberry Pi uHAT (65 × 30 mm, 4 × M2.5 holes, KiCAD
-`RaspberryPi-uHAT` template outline). 2-layer; connectors and signal
+Form factor: based on the Raspberry Pi uHAT outline but extended to
+**65 × 35.5 mm** (the bottom edge overhangs the Pi by 5.5 mm) to fit the
+CC1101 socket and the spare-GPIO header; the 4 × M2.5 holes and the
+40-pin header stay in the Pi-aligned uHAT positions. 2-layer; connectors and signal
 parts on top, the 12 V buck section on the underside (it fits in the
 gap above the Pi; tallest part is the 3.1 mm tantalum). Fab + assembly:
 JLCPCB economic SMT for the top-side SMD parts; the 8 underside buck
@@ -52,7 +54,7 @@ BCM assignments (identical to the proven discrete harness, see runbook §3):
 | 28 | ID_SC | `ID_SC` | HAT EEPROM SCL (3.9 k pull-up to +3V3) |
 | 29 | GPIO5 | `PER_SDA` | Ten64 peripheral I²C4 SDA (i2c-gpio bit-bang) |
 | 31 | GPIO6 | `PER_SCL` | Ten64 peripheral I²C4 SCL (i2c-gpio bit-bang) |
-| 37 | GPIO26 | (`PPS` tap) | optional, via DNP R12 0 Ω |
+| 37 | GPIO26 | `PPS_TAP` | GPS PPS via JP3 jumper |
 | 6,9,14,20,25,30,34,39 | GND | `GND` | |
 
 All other Pi GPIOs are unused and unconnected.
@@ -107,9 +109,9 @@ vertically (top row = Ten64 UART0 side, bottom row = GPS side):
 1 = `+12V`, 2 = GND. Front-panel 12 V feed. D1 (SS34) in series gives
 reverse-polarity protection into `VIN_P`.
 
-### J7 — AUX breakout (1×8, 2.54 mm, DNP)
+### J7 — spare Ten64 GPIO header (1×8, 2.54 mm, fitted)
 
-Unused P6 signals for future hacking / probing:
+Every spare P6 signal lands on this header:
 GPIO_B, GPIO_C, GPIO_D, GPIO_E, GPIO_F, GPIO_G, T64_CTS, T64_RTS.
 
 ### J8 — CC1101 433 MHz transceiver socket (2×4 female, 2.54 mm)
@@ -142,6 +144,12 @@ default). Fit jumper → WP to GND → programming enabled.
 Open when the Pi is powered from the Ten64 internal-USB VBUS over the
 OTG cable (runbook default). Closed when powering from the 12 V buck.
 Never both supplies at once.
+
+### JP3 — GPS PPS → Pi GPIO26 (1×2 + jumper)
+
+Fit the jumper to feed the u-blox TIMEPULSE (taken on the GPS side of
+R10) into Pi GPIO26 for `pps-gpio` on the Pi, in addition to the
+Ten64's GPIO_A. Open = Ten64-only PPS, as in the discrete harness.
 
 ## ICs
 
@@ -189,7 +197,6 @@ Fixed-5 V version → no feedback divider, no compensation parts.
 | R6 | 10 kΩ 0603 | TXS OE pull-down |
 | R9 | 10 kΩ 0603 | EEPROM WP pull-up to +3V3 |
 | R10 | 100 Ω 0603 | series in PPS: GPS → P6.17 (edge damping / protection) |
-| R12 | 0 Ω 0603, **DNP** | PPS tap → Pi GPIO26 (optional Pi-side PPS) |
 | R11, R13 | 1 kΩ 0603 | LED series |
 | LED1 | green 0603 | on `+5V` (Pi alive) |
 | LED2 | yellow 0603 | on `3V3_T64` (Ten64 alive) |
@@ -202,7 +209,7 @@ Fixed-5 V version → no feedback divider, no compensation parts.
 | C8 | 22 µF 0805 | buck out MLCC |
 | D1 | SS34 (SMA) | reverse-polarity series, 12 V in |
 | D3 | SS34 (SMA) | buck catch diode |
-| TP1, TP4–TP6 | THT loop pads | GND, `3V3_T64`, `5V_BUCK`, PPS (1V8 is probeable at J3.1, extra GND at J2.1/2/25/26) |
+| TP1, TP4 | THT loop pads | GND, `3V3_T64` (1V8 at J3.1; 5V_BUCK at JP2.1; PPS at JP3.1; extra GND at J2.1/2/25/26) |
 | C9 | 100 nF 0603 | J8 CC1101 socket decoupling |
 
 ## Console / UART routing

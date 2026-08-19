@@ -15,7 +15,8 @@ import math
 import uuid
 
 import kicad_lib as K
-from netlist import COMPONENTS, NC, POWER_SYMBOL_NETS, PWR_FLAG_NETS
+from netlist import (COMPONENTS, LABEL_SHAPES, NC,
+                     POWER_SYMBOL_NETS, PWR_FLAG_NETS)
 
 PROJECT = "rpi-bonnet-ten64"
 ROOT_UUID = "0e63a1b2-9f30-4a55-8f10-ten64bonnet0".replace("ten64bonnet0", "b0a2c4d6e8f0")
@@ -39,22 +40,22 @@ PLACE = {
     "J3": (250, 55, 0),
     # EEPROM
     "U2": (190, 120, 0),
-    "R7": (232, 115, 0), "R8": (242, 115, 0), "R9": (252, 115, 0),
+    "R7": (232, 115, 0), "R8": (245, 115, 0), "R9": (258, 115, 0),
     "JP1": (252, 140, 0),
     # decoupling row
-    "C1": (150, 90, 0), "C2": (160, 90, 0), "C3": (170, 90, 0),
-    "C4": (180, 90, 0),
+    "C1": (150, 90, 0), "C2": (165, 90, 0), "C3": (180, 90, 0),
+    "C4": (195, 90, 0),
     # series resistors
-    "R1": (85, 195, 0), "R2": (95, 195, 0), "R3": (105, 195, 0),
-    "R4": (115, 195, 0), "R5": (125, 195, 0), "R6": (135, 195, 0),
+    "R1": (85, 195, 0), "R2": (99, 195, 0), "R3": (113, 195, 0),
+    "R4": (127, 195, 0), "R5": (141, 195, 0), "R6": (155, 195, 0),
     # buck converter chain
     "J6": (55, 225, 0),
     "D1": (80, 222.54, 180),          # anode left (+12V), cathode right
-    "C5": (95, 240, 0), "C6": (105, 240, 0),
+    "C5": (88, 240, 0), "C6": (107, 240, 0),
     "U3": (130, 225, 0),
     "D3": (155, 245, 0),              # K left = SW_NODE, A right = GND
     "L1": (160, 220, 0),              # vertical: 1 top SW_NODE, 2 bot 5V_BUCK
-    "C7": (175, 240, 0), "C8": (185, 240, 0),
+    "C7": (172, 240, 0), "C8": (194, 240, 0),
     "JP2": (215, 225, 0),
     "R11": (230, 240, 0), "LED1": (243, 255, 0),
     "R13": (260, 240, 0), "LED2": (273, 255, 0),
@@ -63,7 +64,8 @@ PLACE = {
     "J8": (352, 60, 0),
     "C9": (352, 85, 0),
     "J5": (310, 95, 0),
-    "R10": (310, 175, 0), "JP3": (322, 175, 0),
+    "J7": (310, 135, 0),
+    "JP3": (310, 175, 0), "R10": (330, 175, 0),
     # test points
     "TP1": (355, 220, 0), "TP4": (385, 220, 0),
 }
@@ -115,15 +117,17 @@ class Out:
         return "\n".join(self.parts)
 
 
-def prop(name, value, x, y, hide=True, rot=0):
-    eff = "(effects (font (size 1.27 1.27)) (hide yes))" if hide else \
-          "(effects (font (size 1.27 1.27)))"
+def prop(name, value, x, y, hide=True, rot=0, justify=None):
+    j = f" (justify {justify})" if justify else ""
+    vis = "(hide yes)" if hide else ""
+    eff = f"(effects (font (size 1.27 1.27)){j} {vis})"
     return (f'\t\t(property "{name}" "{value}" (at {fmt(x)} {fmt(y)} {rot}) '
             f'{eff})')
 
 
 def symbol_instance(out, ref, lib_id, value, footprint, place, extra_props,
-                    pins, dnp=False, in_bom=True, u=None, bbox=None):
+                    pins, dnp=False, in_bom=True, u=None, bbox=None,
+                    text_spec=None):
     x, y, theta = place
     out.add(f'\t(symbol')
     out.add(f'\t\t(lib_id "{lib_id}")')
@@ -137,9 +141,19 @@ def symbol_instance(out, ref, lib_id, value, footprint, place, extra_props,
     ref_y, val_y = y - 5.08, y + 5.08
     if bbox is not None:
         ref_y, val_y = bbox[0] - 2.54, bbox[1] + 2.54
-    out.add(prop("Reference", ref, x, ref_y, hide=ref.startswith("#")))
-    out.add(prop("Value", value, x, val_y,
-                 hide=ref.startswith("#PWR") or ref.startswith("#FLG")))
+    if text_spec is None:
+        out.add(prop("Reference", ref, x, ref_y, hide=ref.startswith("#")))
+        out.add(prop("Value", value, x, val_y,
+                     hide=ref.startswith("#PWR") or ref.startswith("#FLG")))
+    else:
+        rx, ry, rj = text_spec["ref"]
+        out.add(prop("Reference", ref, rx, ry, hide=False, justify=rj))
+        vspec = text_spec.get("val")
+        if vspec is None:
+            out.add(prop("Value", value, x, y, hide=True))
+        else:
+            vx, vy, vj = vspec
+            out.add(prop("Value", value, vx, vy, hide=False, justify=vj))
     out.add(prop("Footprint", footprint, x, y))
     out.add(prop("Datasheet", "", x, y))
     out.add(prop("Description", "", x, y))
@@ -160,10 +174,10 @@ def wire(out, x1, y1, x2, y2, key):
             f' (stroke (width 0) (type default)) (uuid "{uid("wire", key)}"))')
 
 
-def global_label(out, net, x, y, rot, key):
+def global_label(out, net, x, y, rot, key, shape="passive"):
     justify = {0: "left", 180: "right", 90: "left", 270: "right"}[rot]
     out.add(f'\t(global_label "{net}"')
-    out.add('\t\t(shape passive)')
+    out.add(f'\t\t(shape {shape})')
     out.add(f'\t\t(at {fmt(x)} {fmt(y)} {rot})')
     out.add(f'\t\t(effects (font (size 1.27 1.27)) (justify {justify}))')
     out.add(f'\t\t(uuid "{uid("glabel", key)}")')
@@ -225,12 +239,40 @@ def main():
         place = PLACE[ref]
         pins = K.symbol_pins(resolved[comp["lib"]])
         extra = [("LCSC", comp.get("lcsc", ""))]
-        pin_ys = [pin_abs(place, p)[1] for p in pins]
+        pin_pts = [pin_abs(place, p) for p in pins]
+        pin_ys = [pt[1] for pt in pin_pts]
         bbox = (min(pin_ys), max(pin_ys))
+        x0, y0 = place[0], place[1]
+        lib = comp["lib"]
+        dirs = [pin_away_dir(place, p) for p in pins]
+        vertical2 = (len(pins) == 2
+                     and all(abs(d[0]) < 0.1 for d in dirs))
+        horizontal2 = (len(pins) == 2
+                       and all(abs(d[1]) < 0.1 for d in dirs))
+        if lib == "Connector:TestPoint":
+            text_spec = {"ref": (x0, y0 - 6.35, None), "val": None}
+        elif lib.startswith("Connector_Generic:"):
+            text_spec = {"ref": (x0, bbox[0] - 2.54, None),
+                         "val": (x0 + 6, bbox[1] + 3.81, "left")}
+        elif vertical2:
+            text_spec = {"ref": (x0 - 2.3, y0, "right"),
+                         "val": (x0 + 2.3, y0, "left")}
+        elif horizontal2:
+            text_spec = {"ref": (x0, y0 - 2.9, None),
+                         "val": (x0, y0 + 2.9, None)}
+        else:                      # ICs
+            has_top = any(d[1] < -0.1 for d in dirs)
+            off = 12 if has_top else 3.3
+            # offset right when top power stubs exist so the text clears
+            # the vertical rail labels above the chip
+            tx = x0 + 13 if has_top else x0
+            text_spec = {"ref": (tx, bbox[0] - off - 2.54, None),
+                         "val": (tx, bbox[0] - off, None)}
         symbol_instance(out, ref, comp["lib"], comp["value"],
                         comp["footprint"], place, extra,
                         sorted({p["number"] for p in pins}, key=lambda n: (len(n), n)),
-                        dnp=comp.get("dnp", False), bbox=bbox)
+                        dnp=comp.get("dnp", False), bbox=bbox,
+                        text_spec=text_spec)
         seen_pins = set()
         for pin in pins:
             if pin["number"] in seen_pins:
@@ -248,13 +290,22 @@ def main():
             wire(out, px, py, ex, ey, f"{ref}.{pin['number']}")
             key = f"{ref}.{pin['number']}"
             if net in POWER_SYMBOL_NETS:
-                power_symbol(out, net, POWER_SYMBOL_NETS[net], ex, ey, key)
+                natural = (0, -1) if net in ("+3V3", "+5V") else (0, 1)
+                srot = 0
+                for cand in (0, 90, 180, 270):
+                    gx, gy = rot_vec(natural[0], natural[1], cand)
+                    if abs(gx - ddx) < 0.1 and abs(gy - ddy) < 0.1:
+                        srot = cand
+                        break
+                power_symbol(out, net, POWER_SYMBOL_NETS[net], ex, ey, key,
+                             rot=srot)
             else:
                 if abs(ddx) >= abs(ddy):
                     rot = 0 if ddx > 0 else 180
                 else:
                     rot = 270 if ddy > 0 else 90
-                global_label(out, net, ex, ey, rot, key)
+                shape = LABEL_SHAPES.get((ref, pin["number"]), "passive")
+                global_label(out, net, ex, ey, rot, key, shape=shape)
 
     # handle stacked duplicate pins of XL1509 (5/6/7/8 same spot): the pins
     # exist in the symbol; only pin 5 got a wire above. Give 6,7,8 nothing —
@@ -273,13 +324,13 @@ def main():
 
     # ---- annotations ------------------------------------------------------
     notes = [
-        (300, 115, "J5: jumper cols 1+2 = NORM, cols 3+4 = SWAP (GPS TX/RX)"),
-        (340, 45, "J8: CC1101 433MHz module on Pi SPI1 (spidev1.0, cs0_pin=16)"),
-        (310, 168, "JP3: fit jumper to feed GPS PPS to Pi GPIO26"),
-        (205, 235, "JP2: fit ONLY when 12V buck powers the Pi (never with USB power)"),
-        (240, 108, "HAT ID EEPROM: addr 0x50, WP high = protected; jumper JP1 to write"),
-        (175, 35, "TXS0108E: VCCA=1.8V from J3 VTREF (LOW side). VCCB=Pi 3V3."),
-        (45, 120, "J1 solders onto the Pi Zero W 40-pin header from above"),
+        (300, 112, "J5: jumper cols 1+2 = NORM,\\ncols 3+4 = SWAP (GPS TX/RX)"),
+        (325, 38, "J8: CC1101 433MHz module on Pi SPI1\\n(spidev1.0, cs0_pin=16)"),
+        (300, 195, "JP3: fit jumper to feed\\nGPS PPS to Pi GPIO26"),
+        (100, 259, "JP2: fit ONLY when the 12V buck powers the Pi\\n(never together with USB power)"),
+        (225, 103, "HAT ID EEPROM: addr 0x50, WP high = protected;\\njumper JP1 to write"),
+        (140, 19, "TXS0108E: VCCA = 1.8V from J3 VTREF (LOW side).\\nVCCB = Pi 3V3."),
+        (45, 120, "J1 solders onto the Pi Zero W\\n40-pin header from above"),
     ]
     for (tx, ty, txt) in notes:
         out.add(f'\t(text "{txt}"')

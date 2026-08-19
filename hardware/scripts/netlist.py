@@ -38,17 +38,17 @@ J1_PINS = {
 # J2 — Ten64 P6 control header (1:1 ribbon)
 J2_PINS = {
     1: "GND", 2: "GND",
-    3: NC, 4: "PWR_BTN_N",
+    3: "T64_CTS", 4: "PWR_BTN_N",
     5: "T64_TXD", 6: "RST_BTN_N",
     7: "T64_RXD", 8: "SYS_SDA",
-    9: NC, 10: "SYS_SCL",
+    9: "T64_RTS", 10: "SYS_SCL",
     11: "CON_TXD_T64", 12: "PER_SCL",
     13: "CON_RXD_T64", 14: "PER_SDA",
     15: "3V3_T64", 16: "3V3_T64",
-    17: "PPS_T64", 18: NC,
-    19: NC, 20: NC,
-    21: NC, 22: NC,
-    23: NC, 24: "RCVY_BTN_N",
+    17: "PPS_T64", 18: "GPIO_B",
+    19: "GPIO_C", 20: "GPIO_D",
+    21: "GPIO_E", 22: "GPIO_F",
+    23: "GPIO_G", 24: "RCVY_BTN_N",
     25: "GND", 26: "GND",
 }
 
@@ -103,6 +103,13 @@ COMPONENTS = [
          lcsc="C158012", assemble=False,
          desc="Front-panel 12V in (keyed JST-XH)",
          pins={"1": "+12V", "2": "GND"}),
+    dict(ref="J7", lib="Connector_Generic:Conn_01x08",
+         value="T64_AUX_GPIO",
+         footprint="Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
+         lcsc="C492407", assemble=False,
+         desc="Spare Ten64 P6 signals: GPIO_B..G + UART0 CTS/RTS",
+         pins={"1": "GPIO_B", "2": "GPIO_C", "3": "GPIO_D", "4": "GPIO_E",
+               "5": "GPIO_F", "6": "GPIO_G", "7": "T64_CTS", "8": "T64_RTS"}),
     dict(ref="JP1", lib="Connector_Generic:Conn_01x02",
          value="EEPROM_WR_EN",
          footprint="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
@@ -273,6 +280,57 @@ COMPONENTS = [
          footprint="TestPoint:TestPoint_THTPad_1.5x1.5mm_Drill0.7mm",
          lcsc="", assemble=False, desc="", pins={"1": "3V3_T64"}),
 ]
+
+# Global-label direction (shape) at specific endpoints; anything not
+# listed renders as "passive". Direction = signal flow at that pin from
+# the local device's perspective (for connectors: the device behind it).
+LABEL_SHAPES = {
+    # J1 -- Raspberry Pi
+    ("J1", "3"): "bidirectional", ("J1", "5"): "bidirectional",
+    ("J1", "8"): "output", ("J1", "10"): "input",
+    ("J1", "11"): "output", ("J1", "13"): "output", ("J1", "15"): "output",
+    ("J1", "16"): "output",
+    ("J1", "18"): "output", ("J1", "19"): "output", ("J1", "21"): "input",
+    ("J1", "22"): "output", ("J1", "23"): "output",
+    ("J1", "27"): "bidirectional", ("J1", "28"): "bidirectional",
+    ("J1", "29"): "bidirectional", ("J1", "31"): "bidirectional",
+    ("J1", "32"): "input", ("J1", "33"): "input",
+    ("J1", "35"): "input", ("J1", "36"): "output", ("J1", "37"): "input",
+    ("J1", "38"): "output", ("J1", "40"): "output",
+    # J2 -- Ten64 behind the ribbon
+    ("J2", "3"): "input", ("J2", "9"): "output",
+    ("J2", "4"): "input", ("J2", "6"): "input", ("J2", "24"): "input",
+    ("J2", "5"): "output", ("J2", "7"): "input",
+    ("J2", "11"): "output", ("J2", "13"): "input",
+    ("J2", "8"): "bidirectional", ("J2", "10"): "bidirectional",
+    ("J2", "12"): "bidirectional", ("J2", "14"): "bidirectional",
+    ("J2", "17"): "input",
+    ("J2", "18"): "bidirectional", ("J2", "19"): "bidirectional",
+    ("J2", "20"): "bidirectional", ("J2", "21"): "bidirectional",
+    ("J2", "22"): "bidirectional", ("J2", "23"): "bidirectional",
+    # J3 -- LS1088A JTAG target
+    ("J3", "2"): "input", ("J3", "4"): "input", ("J3", "6"): "output",
+    ("J3", "8"): "input", ("J3", "10"): "input",
+    # J4 -- GPS module
+    ("J4", "1"): "output", ("J4", "2"): "output", ("J4", "3"): "input",
+    # J7 -- aux GPIO breakout
+    ("J7", "1"): "bidirectional", ("J7", "2"): "bidirectional",
+    ("J7", "3"): "bidirectional", ("J7", "4"): "bidirectional",
+    ("J7", "5"): "bidirectional", ("J7", "6"): "bidirectional",
+    ("J7", "7"): "bidirectional", ("J7", "8"): "bidirectional",
+    # J8 -- CC1101 module
+    ("J8", "3"): "output", ("J8", "4"): "input", ("J8", "5"): "input",
+    ("J8", "6"): "input", ("J8", "7"): "output", ("J8", "8"): "output",
+    # U1 -- TXS0108E, flow-correct per channel
+    ("U1", "1"): "output", ("U1", "3"): "output", ("U1", "4"): "output",
+    ("U1", "5"): "input", ("U1", "6"): "output",
+    ("U1", "20"): "input", ("U1", "18"): "input", ("U1", "17"): "input",
+    ("U1", "16"): "output", ("U1", "15"): "input", ("U1", "10"): "input",
+    # U2 -- EEPROM
+    ("U2", "5"): "bidirectional", ("U2", "6"): "input", ("U2", "7"): "input",
+    # U3 -- buck
+    ("U3", "2"): "output", ("U3", "3"): "input",
+}
 
 # Nets that need a PWR_FLAG (power_in pins present but no power_out driver,
 # or nets represented by power symbols which are themselves power_in).
