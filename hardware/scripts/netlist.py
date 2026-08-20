@@ -284,13 +284,6 @@ COMPONENTS = [
          footprint="Capacitor_SMD:C_0603_1608Metric", lcsc="C14663",
          assemble=True, desc="U2 decoupling",
          pins={"1": "+3V3", "2": "GND"}),
-    # ---- test points ------------------------------------------------------
-    dict(ref="TP1", lib="Connector:TestPoint", value="GND",
-         footprint="TestPoint:TestPoint_THTPad_1.5x1.5mm_Drill0.7mm",
-         lcsc="", assemble=False, desc="", pins={"1": "GND"}),
-    dict(ref="TP2", lib="Connector:TestPoint", value="3V3_T64",
-         footprint="TestPoint:TestPoint_THTPad_1.5x1.5mm_Drill0.7mm",
-         lcsc="", assemble=False, desc="", pins={"1": "3V3_T64"}),
 ]
 
 # Global-label direction (shape) at specific endpoints; anything not

@@ -219,7 +219,6 @@ Fixed-5 V version → no feedback divider, no compensation parts.
 | C8 | 22 µF 0805 | buck out MLCC |
 | D1 | SS34 (SMA) | reverse-polarity series, 12 V in |
 | D3 | SS34 (SMA) | buck catch diode |
-| TP1, TP2 | THT loop pads | GND, `3V3_T64` (1V8 at J3.1; 5V_BUCK at JP2.1; PPS at JP3.1; extra GND at J2.1/2/25/26) |
 | C9 | 100 nF 0603 | J8 CC1101 socket decoupling |
 
 ## Console / UART routing
@@ -243,4 +242,5 @@ Fixed-5 V version → no feedback divider, no compensation parts.
 - Button lines are push-pull GPIO + 330 Ω, driven open-drain in
   software (libgpiod `Drive.OPEN_DRAIN`), same as the proven harness.
 - Board is designed for hand probing: every signal reaches a
-  through-hole connector pin, jumper, or test loop.
+  through-hole connector pin or jumper (GND at J2.1/2/25/26, 3V3_T64
+  at J4.5, 5V_BUCK at JP2.1, PPS at JP3.1, 1V8_VTREF at J3.1).
