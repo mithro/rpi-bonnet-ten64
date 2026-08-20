@@ -78,10 +78,10 @@ per `ten64-pps-gpio-plan.md`:
 | Pin | Net | Pin | Net |
 |----:|-----|----:|-----|
 | 1 | GND | 2 | GND |
-| 3 | `T64_CTS` (AUX) | 4 | `PWR_BTN_N` |
+| 3 | n/c (UART0 CTS) | 4 | `PWR_BTN_N` |
 | 5 | `T64_TXD` (UART0/ttyS1) | 6 | `RST_BTN_N` |
 | 7 | `T64_RXD` | 8 | `SYS_SDA` |
-| 9 | `T64_RTS` (AUX) | 10 | `SYS_SCL` |
+| 9 | n/c (UART0 RTS) | 10 | `SYS_SCL` |
 | 11 | `CON_TXD_T64` | 12 | `PER_SCL` |
 | 13 | `CON_RXD_T64` | 14 | `PER_SDA` |
 | 15 | `3V3_T64` | 16 | `3V3_T64` |
@@ -120,10 +120,10 @@ an adjacent pin pair:
 1 = `+12V`, 2 = GND. Front-panel 12 V feed. D1 (SS34) in series gives
 reverse-polarity protection into `VIN_P`.
 
-### J7 — spare Ten64 GPIO header (1×8, 2.54 mm, fitted)
+### J7 — spare Ten64 GPIO header (1×6, 2.54 mm, fitted)
 
-Every spare P6 signal lands on this header:
-GPIO_B, GPIO_C, GPIO_D, GPIO_E, GPIO_F, GPIO_G, T64_CTS, T64_RTS.
+The spare P6 GPIOs land on this header: GPIO_B through GPIO_G.
+(UART0 CTS/RTS are left unconnected at J2 pins 3/9.)
 
 ### J8 — CC1101 433 MHz transceiver socket (2×4 female, 2.54 mm)
 

@@ -46,12 +46,12 @@ def uid(*parts: str) -> str:
 PLACE = {
     # bottom edge: both Ten64 ribbons side by side ---------------------------
     "J2": (122.0, 101.6, 90),     # P6 ribbon, 1.27mm
-    "J3": (143.5, 102.3, 90),     # JTAG ribbon, 1.27mm, right of J2
+    "J3": (143.5, 101.6, 90),     # JTAG ribbon, 1.27mm, right of J2
     # right edge: GPS column -------------------------------------------------
     "J4": (162.3, 81.2, 0),       # GPS 1x5 down the right edge
     "J5": (152.2, 88.5, 0),       # UART swap
     "R10": (157.9, 84.5, 90),     # PPS series
-    "JP3": (152.5, 101.0, 0),     # GPS PPS -> Pi GPIO26
+    "JP3": (152.5, 100.33, 0),     # GPS PPS -> Pi GPIO26
     "R13": (157.6, 95.1, 90), "LED2": (157.6, 91.7, 90),
     # left edge: the whole 12V power section ---------------------------------
     "JP2": (112.5, 78.6, 0),      # buck->Pi 5V link under J1 pins 2/4
@@ -63,20 +63,20 @@ PLACE = {
     "D3": (107.8, 91.8, 0),       # catch diode on the SW node
     "L1": (116.4, 92.2, 0),       # buck inductor
     "D1": (105.9, 101.9, 0),      # 12V reverse protection
-    "J6": (112.7, 99.9, 0),       # 12V XH input, bottom-left
+    "J6": (112.7, 100.33, 0),       # 12V XH input, bottom-left
     "R11": (119.8, 82.3, 90), "LED1": (122.3, 82.3, 90),   # 5V LED
     # centre: JTAG shifter + EEPROM + CC1101 ---------------------------------
     "U1": (135.0, 81.5, 0),
-    "C1": (128.9, 78.3, 90),
+    "C1": (127.5, 80.5, 90),
     "C2": (140.6, 77.9, 0),
     "C3": (144.0, 77.9, 0),
     "U2": (143.5, 82.3, 0),
-    "C4": (147.0, 77.9, 90),
+    "C4": (146.4, 77.9, 90),
     "R7": (140.3, 86.8, 0),
     "R8": (143.8, 86.8, 0),
     "R9": (147.0, 86.8, 0),
     "JP1": (147.3, 90.5, 0),
-    "J8": (149.8, 77.7, 90),
+    "J8": (149.01, 77.31, 90),
     "C9": (152.0, 83.6, 90),
     # button/console resistors + spare-GPIO header ---------------------------
     "R1": (122.3, 91.7, 90),
