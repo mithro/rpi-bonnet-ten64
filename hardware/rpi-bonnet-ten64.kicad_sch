@@ -1137,23 +1137,23 @@
 		(uuid "d2d49a2c-6c6b-5e13-b131-a0538a02b5fd")
 	)
 	(wire (pts (xy 304.8 92.71) (xy 300.99 92.71)) (stroke (width 0) (type default)) (uuid "17a352f7-039a-5d1c-a887-6d5e0fe97476"))
-	(global_label "T64_TXD"
-		(shape input)
+	(global_label "GPS_RXD"
+		(shape output)
 		(at 300.99 92.71 180)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "b56146f0-fe78-53b8-af1b-931f4b66f7f7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 300.99 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 	(wire (pts (xy 304.8 95.25) (xy 300.99 95.25)) (stroke (width 0) (type default)) (uuid "61633d31-312c-51f3-9b6d-8f89859f393b"))
-	(global_label "T64_RXD"
-		(shape output)
+	(global_label "GPS_TXD"
+		(shape input)
 		(at 300.99 95.25 180)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "d167776f-c635-5173-85f5-92b6ada5664c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 300.99 95.25 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 	(wire (pts (xy 304.8 97.79) (xy 300.99 97.79)) (stroke (width 0) (type default)) (uuid "05452352-2f5d-598a-a342-382c0acec098"))
-	(global_label "T64_TXD"
+	(global_label "GPS_TXD"
 		(shape input)
 		(at 300.99 97.79 180)
 		(effects (font (size 1.27 1.27)) (justify right))
@@ -1161,7 +1161,7 @@
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 300.99 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 	(wire (pts (xy 304.8 100.33) (xy 300.99 100.33)) (stroke (width 0) (type default)) (uuid "1599256a-19ec-5f9c-b3d1-2202db82ec7a"))
-	(global_label "T64_RXD"
+	(global_label "GPS_RXD"
 		(shape output)
 		(at 300.99 100.33 180)
 		(effects (font (size 1.27 1.27)) (justify right))
@@ -1169,23 +1169,23 @@
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 300.99 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 	(wire (pts (xy 317.5 92.71) (xy 321.31 92.71)) (stroke (width 0) (type default)) (uuid "705c2d50-9701-57c9-afec-a754ea94d78d"))
-	(global_label "GPS_RXD"
-		(shape output)
+	(global_label "T64_TXD"
+		(shape input)
 		(at 321.31 92.71 0)
 		(effects (font (size 1.27 1.27)) (justify left))
 		(uuid "49bdc57c-2ff5-58f2-af63-c51a66ce9a00")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 321.31 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 	(wire (pts (xy 317.5 95.25) (xy 321.31 95.25)) (stroke (width 0) (type default)) (uuid "d597a9cd-7e9f-5a6e-8e21-008fea2dc240"))
-	(global_label "GPS_TXD"
-		(shape input)
+	(global_label "T64_RXD"
+		(shape output)
 		(at 321.31 95.25 0)
 		(effects (font (size 1.27 1.27)) (justify left))
 		(uuid "b49ea534-db80-57b6-844a-7a90b97cd6e6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 321.31 95.25 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 	(wire (pts (xy 317.5 97.79) (xy 321.31 97.79)) (stroke (width 0) (type default)) (uuid "0c0453b7-004d-557f-adcc-48d42bf56e42"))
-	(global_label "GPS_TXD"
+	(global_label "T64_TXD"
 		(shape input)
 		(at 321.31 97.79 0)
 		(effects (font (size 1.27 1.27)) (justify left))
@@ -1193,7 +1193,7 @@
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 321.31 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 	(wire (pts (xy 317.5 100.33) (xy 321.31 100.33)) (stroke (width 0) (type default)) (uuid "587e08d0-ba3e-5d22-bee6-7060bb1ce7fa"))
-	(global_label "GPS_RXD"
+	(global_label "T64_RXD"
 		(shape output)
 		(at 321.31 100.33 0)
 		(effects (font (size 1.27 1.27)) (justify left))

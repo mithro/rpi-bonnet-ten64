@@ -110,10 +110,13 @@ an adjacent pin pair:
 
 | Pin pair | Bridges | Meaning |
 |---------:|---------|---------|
-| 1–2 | `T64_TXD` ↔ `GPS_RXD` | **NORM** — jumpers on 1–2 and 3–4 |
-| 3–4 | `T64_RXD` ↔ `GPS_TXD` | |
-| 5–6 | `T64_TXD` ↔ `GPS_TXD` | **SWAP** — jumpers on 5–6 and 7–8 |
-| 7–8 | `T64_RXD` ↔ `GPS_RXD` | |
+| 1–2 | `GPS_RXD` ↔ `T64_TXD` | **NORM** — jumpers on 1–2 and 3–4 |
+| 3–4 | `GPS_TXD` ↔ `T64_RXD` | |
+| 5–6 | `GPS_TXD` ↔ `T64_TXD` | **SWAP** — jumpers on 5–6 and 7–8 |
+| 7–8 | `GPS_RXD` ↔ `T64_RXD` | |
+
+(Odd pins = GPS side / west column, even pins = Ten64 side / east
+column, matching the board orientation.)
 
 ### J6 — 12 V input (JST-XH 2-pin, keyed)
 

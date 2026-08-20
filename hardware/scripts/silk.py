@@ -13,7 +13,7 @@ SILK_TEXTS = [
     ("TEN64 P6", 129.6, 104.4, 0, 0.9, "F.SilkS"),
     ("1", 118.6, 101.6, 0, 0.9, "F.SilkS"),
     # J3 (JTAG, south of U1)
-    ("JTAG 1V8", 146.0, 98.8, 0, 0.8, "F.SilkS"),
+    ("JTAG 1V8", 152.8, 98.2, 90, 0.8, "F.SilkS"),
     ("1", 141.6, 102.3, 0, 0.8, "F.SilkS"),
     # J4 (GPS) per-pin labels, right-justified against the pads
     ("PPS", 159.5, 81.2, 0, 0.8, "F.SilkS"),
@@ -29,18 +29,18 @@ SILK_TEXTS = [
     # J6 (12V input)
     ("12V", 112.7, 104.7, 0, 0.9, "F.SilkS"),
     # J7 (spare Ten64 GPIO) per-pin labels above the pins
-    ("B", 124.0, 94.4, 0, 0.8, "F.SilkS"),
-    ("C", 126.54, 94.4, 0, 0.8, "F.SilkS"),
-    ("D", 129.08, 94.4, 0, 0.8, "F.SilkS"),
-    ("E", 131.62, 94.4, 0, 0.8, "F.SilkS"),
-    ("F", 134.16, 94.4, 0, 0.8, "F.SilkS"),
-    ("G", 136.7, 94.4, 0, 0.8, "F.SilkS"),
-    ("1", 121.7, 96.3, 0, 0.8, "F.SilkS"),
+    ("B", 122.5, 94.4, 0, 0.8, "F.SilkS"),
+    ("C", 125.04, 94.4, 0, 0.8, "F.SilkS"),
+    ("D", 127.58, 94.4, 0, 0.8, "F.SilkS"),
+    ("E", 130.12, 94.4, 0, 0.8, "F.SilkS"),
+    ("F", 132.66, 94.4, 0, 0.8, "F.SilkS"),
+    ("G", 135.2, 94.4, 0, 0.8, "F.SilkS"),
+    ("1", 120.2, 96.3, 0, 0.8, "F.SilkS"),
     # J8 (CC1101 socket)
     ("CC1101", 154.4, 82.2, 0, 0.8, "F.SilkS"),
     ("1", 147.1, 76.4, 0, 0.8, "F.SilkS"),
     # jumpers
-    ("WP", 145.5, 91.8, 90, 0.8, "F.SilkS"),
+    ("WP", 133.4, 91.4, 90, 0.8, "F.SilkS"),
     ("BUCK5V", 117.4, 79.9, 90, 0.8, "F.SilkS"),
     ("PPS>PI", 155.4, 101.9, 90, 0.8, "F.SilkS"),
     # test points / LEDs
