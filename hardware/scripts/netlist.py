@@ -13,7 +13,7 @@ NC = "NC"
 # ---------------------------------------------------------------------------
 # J1 — Raspberry Pi 40-pin header (physical pin -> net)
 J1_PINS = {
-    1: "+3V3", 2: "+5V",
+    1: NC, 2: NC,
     3: "SYS_SDA", 4: "+5V",
     5: "SYS_SCL", 6: "GND",
     7: NC, 8: "CON_TX_PI",
@@ -116,8 +116,8 @@ COMPONENTS = [
          lcsc="", assemble=False,
          size="1x6 header, 2.54mm pitch",
          desc="Spare Ten64 P6 GPIOs (cut from a 2.54mm header strip)",
-         pins={"1": "GPIO_B", "2": "GPIO_C", "3": "GPIO_D", "4": "GPIO_E",
-               "5": "GPIO_F", "6": "GPIO_G"}),
+         pins={"1": "GPIO_C", "2": "GPIO_E", "3": "GPIO_G", "4": "GPIO_B",
+               "5": "GPIO_D", "6": "GPIO_F"}),
     dict(ref="JP1", lib="Connector_Generic:Conn_01x02",
          value="EEPROM_WR_EN",
          footprint="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
