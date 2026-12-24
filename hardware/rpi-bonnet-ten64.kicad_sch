@@ -1251,7 +1251,7 @@
 		(uuid "ec69aeea-1fc1-561d-bfdd-1d18824ac082")
 	)
 	(wire (pts (xy 304.8 129.54) (xy 300.99 129.54)) (stroke (width 0) (type default)) (uuid "7f2e41ea-e3a8-5635-bc38-bb36f71e3901"))
-	(global_label "GPIO_C"
+	(global_label "GPIO_B"
 		(shape bidirectional)
 		(at 300.99 129.54 180)
 		(effects (font (size 1.27 1.27)) (justify right))
@@ -1259,7 +1259,7 @@
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 300.99 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 	(wire (pts (xy 304.8 132.08) (xy 300.99 132.08)) (stroke (width 0) (type default)) (uuid "ed5ccccc-72d6-56bd-8bf6-1eb2faa75cd5"))
-	(global_label "GPIO_E"
+	(global_label "GPIO_D"
 		(shape bidirectional)
 		(at 300.99 132.08 180)
 		(effects (font (size 1.27 1.27)) (justify right))
@@ -1267,7 +1267,7 @@
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 300.99 132.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 	(wire (pts (xy 304.8 134.62) (xy 300.99 134.62)) (stroke (width 0) (type default)) (uuid "4d311d74-0ef3-5aeb-af17-d7ccf18fb3c9"))
-	(global_label "GPIO_G"
+	(global_label "GPIO_F"
 		(shape bidirectional)
 		(at 300.99 134.62 180)
 		(effects (font (size 1.27 1.27)) (justify right))
@@ -1275,7 +1275,7 @@
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 300.99 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 	(wire (pts (xy 304.8 137.16) (xy 300.99 137.16)) (stroke (width 0) (type default)) (uuid "7f3208fe-084f-56b6-94c2-9d4ce1f3f91f"))
-	(global_label "GPIO_B"
+	(global_label "GPIO_C"
 		(shape bidirectional)
 		(at 300.99 137.16 180)
 		(effects (font (size 1.27 1.27)) (justify right))
@@ -1283,7 +1283,7 @@
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 300.99 137.16 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 	(wire (pts (xy 304.8 139.7) (xy 300.99 139.7)) (stroke (width 0) (type default)) (uuid "d35c18b1-4930-58f0-870e-51ac477be4b9"))
-	(global_label "GPIO_D"
+	(global_label "GPIO_E"
 		(shape bidirectional)
 		(at 300.99 139.7 180)
 		(effects (font (size 1.27 1.27)) (justify right))
@@ -1291,7 +1291,7 @@
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 300.99 139.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 	(wire (pts (xy 304.8 142.24) (xy 300.99 142.24)) (stroke (width 0) (type default)) (uuid "efbd82b1-1609-5638-b923-d5d8b82b3f67"))
-	(global_label "GPIO_F"
+	(global_label "GPIO_G"
 		(shape bidirectional)
 		(at 300.99 142.24 180)
 		(effects (font (size 1.27 1.27)) (justify right))
