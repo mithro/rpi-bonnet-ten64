@@ -60,3 +60,50 @@ Deliberate DRC severity overrides (documented, not hidden):
 GND is not routed as traces: both copper layers carry a GND pour
 (B.Cu is the ground plane; F.Cu pour fills leftover area), and every
 GND pad connects to the pour. Signal routing keeps vias to a minimum.
+
+## Status
+
+**Not ready to make.** The schematic is done. The board is placed and
+partly routed by hand: as committed it has 369 track segments, and
+KiCad 10.0.9's design-rule check reports 52 unconnected pads and 85
+other violations. Work stopped around 20 to 22 August 2026.
+
+`hardware/rpi-bonnet-ten64-schematic.pdf` was generated before the J7
+pin order changed, so it shows the old order for J7.
+
+## Open doubt: the console pair may be reversed
+
+The design connects Pi GPIO14 (TXD) to P6 pin 13 `CONSOLE_RXD`, and
+P6 pin 11 `CONSOLE_TXD` to Pi GPIO15 (RXD).
+
+Traverse names the P6 UART pins from the attached device's side. On
+the GPS pair, pin 5 `UART0_TXD` turned out to be the device's TX, so
+the ten64's RX. If the console pins are named the same way, pins 11
+and 13 are the wrong way round on this board.
+
+Nobody has checked this on the console pins yet, and the design has
+not been changed. Check it on a real ten64 before ordering boards.
+
+## Reference material
+
+`reference/` holds the hand-wired harness that this board replaces.
+It was copied from ten64.welland, where it was written in June and
+August 2026.
+
+| File | What it is |
+|------|------------|
+| `ten64-bmc-runbook.md` | How the Pi Zero W is set up as the ten64's BMC |
+| `ten64-pps-gpio-plan.md` | Plan for the GPS pulse-per-second input |
+| `gps-ntp.md` | GPS and NTP notes for the ten64 |
+| `ten64-bmc-wiring` | The whole BMC harness |
+| `rpi-zero-w-header-bmc` | The Pi Zero W header, as used by the BMC |
+| `ten64-p6-breakout-bmc` | The ten64 P6 control header |
+| `ten64-j3-jtag-bmc` | The ten64 J3 JTAG header |
+| `ten64-bmc-jtag-levelshift` | JTAG through the level shifter |
+| `ten64-txs0108e-wiring` | The TXS0108E level shifter module |
+| `ten64-gps-wiring` | GPS on the control header. **Shows the old u-blox 7 receiver**, which a MAX-M10S replaced in September 2026 |
+
+Each drawing is there as `.svg` and `.png`. `reference/scripts/` has
+the script that draws each one; run one with `uv run python` and it
+rewrites its `.svg` in `reference/`. The `.png` files were rendered
+separately and are not rewritten.
